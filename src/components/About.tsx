@@ -138,6 +138,24 @@ const PLATFORM_OFFERINGS = [
   },
 ];
 
+const CORE_VALUES = [
+  {
+    title: "Passion",
+    desc: "We show up fully — every time. Your goals become our mission, your challenges become our fuel. We care too deeply to give you anything less than our best.",
+    tag: "DRIVE",
+  },
+  {
+    title: "Integrity",
+    desc: "We don't just tell the truth, we stand in it. You can trust that every decision, every recommendation, and every step we take is guided by honesty and what truly serves you.",
+    tag: "TRUST",
+  },
+  {
+    title: "Excellence",
+    desc: "Good isn't good enough. We obsess over details, chase smarter solutions, and push boundaries so you get results that exceed expectations, every single time.",
+    tag: "QUALITY",
+  },
+];
+
 export default function OptimindLanding() {
   // Main structural steps: 0 = Hero, 1 = Agency, 2 = Offerings (horizontal scroll), 3 = Team
   const [step, setStep] = useState(0);
@@ -209,14 +227,25 @@ export default function OptimindLanding() {
               isTransitioning.current = false;
             }, 800);
           } else {
+            setStep(5);
             setTimeout(() => {
               isTransitioning.current = false;
             }, 1000);
           }
+        } else if (step === 5) {
+          setTimeout(() => {
+            isTransitioning.current = false;
+          }, 1000);
         }
       } else {
         // --- SCROLLING UP ---
-        if (step === 4) {
+        if (step === 5) {
+          setStep(4);
+          setTeamIndex(TEAM_MEMBERS.length - 1);
+          setTimeout(() => {
+            isTransitioning.current = false;
+          }, 1000);
+        } else if (step === 4) {
           if (teamIndex > 0) {
             setTeamIndex((prev) => prev - 1);
             setTimeout(() => {
@@ -278,13 +307,15 @@ export default function OptimindLanding() {
   }, [step, subStep, teamIndex]);
 
   const activeNav =
-    step === 4
-      ? "TEAM"
-      : step === 3
-        ? "WORK"
-        : step === 2
-          ? "SERVICES"
-          : "HOME";
+    step === 5
+      ? "PLANS"
+      : step === 4
+        ? "TEAM"
+        : step === 3
+          ? "WORK"
+          : step === 2
+            ? "SERVICES"
+            : "HOME";
   const currentMember = TEAM_MEMBERS[teamIndex];
   const PLATFORM_GROUPS = [
     PLATFORM_OFFERINGS.slice(0, 3),
@@ -345,11 +376,13 @@ export default function OptimindLanding() {
           {step !== 2 && (
             <motion.div
               key={
-                step === 4
-                  ? "team-container"
-                  : step === 3
-                    ? "platform-container"
-                    : "split-container"
+                step === 5
+                  ? "values-container"
+                  : step === 4
+                    ? "team-container"
+                    : step === 3
+                      ? "platform-container"
+                      : "split-container"
               }
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -373,12 +406,14 @@ export default function OptimindLanding() {
               >
                 <span className="text-[11px] font-mono tracking-widest text-[#8a8a8a] mb-6">
                   {step === 0
-                    ? "01 / 04"
+                    ? "01 / 05"
                     : step === 1
-                      ? `02 / 04 • STAGE 1.${subStep}`
+                      ? `02 / 05 • STAGE 1.${subStep}`
                       : step === 3
-                        ? `03 / 04 • WORK ${subStep + 1}`
-                        : `04 / 04 • TEAM ${teamIndex + 1}`}
+                        ? `03 / 05 • WORK ${subStep + 1}`
+                        : step === 4
+                          ? `04 / 05 • TEAM ${teamIndex + 1}`
+                          : "05 / 05"}
                 </span>
 
                 <div className="h-[200px] flex flex-col justify-start">
@@ -455,6 +490,17 @@ export default function OptimindLanding() {
                           </>
                         )}
                       </motion.h1>
+                    ) : step === 5 ? (
+                      <motion.h1
+                        key="values-heading"
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -15 }}
+                        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                        className="text-[44px] font-bold leading-[1.12] tracking-tight text-[#1a1a1a]"
+                      >
+                        OUR <br /> CORE VALUES
+                      </motion.h1>
                     ) : (
                       <motion.div
                         key={currentMember.id}
@@ -521,6 +567,17 @@ export default function OptimindLanding() {
                           "From audio career guides to VC investment challenges — we build real pathways to opportunity, funding, and career success."}
                         {subStep === 2 &&
                           "Hands-on training and productivity programs that drive measurable business growth, sales results, and market impact."}
+                      </motion.p>
+                    ) : step === 5 ? (
+                      <motion.p
+                        key="values-desc"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="text-xs text-[#5a5a5a] max-w-[380px] leading-relaxed"
+                      >
+                        The principles that guide every decision, every relationship,
+                        and every result we deliver.
                       </motion.p>
                     ) : (
                       <motion.p
@@ -613,7 +670,9 @@ export default function OptimindLanding() {
                     ? "col-span-6 flex justify-end"
                     : step === 1
                       ? "col-span-12 flex justify-center scale-115"
-                      : "col-span-6"
+                      : step === 5
+                        ? "col-span-6 flex justify-end"
+                        : "col-span-6"
                 }`}
               >
                 {step === 4 ? (
@@ -653,6 +712,112 @@ export default function OptimindLanding() {
                       </AnimatePresence>
                     </div>
                   </div>
+                ) : step === 5 ? (
+                  /* Core Values — Luxury Fan Reveal */
+                  <motion.div
+                    key="values-visual"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.6 }}
+                    className="relative w-full h-full flex items-center justify-center overflow-visible"
+                  >
+                    {/* Soft ambient glow */}
+                    <div className="absolute inset-0 bg-gradient-radial from-[#003B46]/8 via-transparent to-transparent blur-[120px]" />
+                    <div className="absolute w-[300px] h-[300px] rounded-full border border-[#003B46]/8 animate-[spin_60s_linear_infinite]" />
+
+                    {/* Fan container */}
+                    <div className="relative w-[500px] h-[560px]">
+                      {CORE_VALUES.map((value, idx) => {
+                        const fanOpen = [
+                          { x: 0, y: -170, rotate: -3 },
+                          { x: -180, y: 110, rotate: 9 },
+                          { x: 180, y: 110, rotate: -9 },
+                        ];
+                        const o = fanOpen[idx];
+                        const PIE_LABELS = ["P", "I", "E"];
+                        const PIE_COLORS = [
+                          "from-[#003B46] to-[#005666]",
+                          "from-[#003B46] to-[#004d5c]",
+                          "from-[#005666] to-[#003B46]",
+                        ];
+                        return (
+                          <motion.div
+                            key={value.title}
+                            className="absolute w-[270px]"
+                            style={{
+                              left: "50%", top: "50%",
+                              marginLeft: "-135px", marginTop: "-115px",
+                              zIndex: 30 - idx,
+                            }}
+                            initial={{ x: 0, y: 0, rotate: (idx - 1) * 7, opacity: 0.5, scale: 0.92 }}
+                            animate={{
+                              x: o.x,
+                              y: o.y,
+                              rotate: o.rotate,
+                              opacity: 1,
+                              scale: 1,
+                            }}
+                            transition={{
+                              delay: 0.3 + idx * 0.15,
+                              type: "spring",
+                              stiffness: 45,
+                              damping: 12,
+                            }}
+                          >
+                            {/* Pie emblem outside card, on the left */}
+                            <div className="absolute -left-16 top-1/2 -translate-y-1/2 z-10">
+                              <div
+                                className={`w-12 h-12 rounded-full bg-gradient-to-br ${PIE_COLORS[idx]} flex items-center justify-center shadow-md ring-2 ring-white/50`}
+                              >
+                                <span className="text-white text-base font-bold tracking-tight">
+                                  {PIE_LABELS[idx]}
+                                </span>
+                              </div>
+                            </div>
+
+                            <motion.div
+                              className="rounded-[20px] bg-white/80 backdrop-blur-xl border border-white/90 p-6 shadow-[0_10px_35px_rgba(0,59,70,0.06)]"
+                              whileHover={{ y: -4 }}
+                            >
+                              <span className="text-[8px] font-mono tracking-[0.25em] text-[#003B46] font-semibold">
+                                {value.tag}
+                              </span>
+                              <h3 className="text-lg font-bold text-[#1a1a1a] tracking-tight mt-1">
+                                {value.title}
+                              </h3>
+                              <div className="w-8 h-[2px] bg-[#003B46]/20 my-3 rounded-full" />
+                              <p className="text-[10px] text-[#5a5a5a] leading-relaxed">
+                                {value.desc}
+                              </p>
+                              <button className="mt-3 text-[9px] font-bold tracking-[0.25em] text-[#003B46] group">
+                                <span className="group-hover:mr-1 transition-all">BOOK A CALL</span>
+                                <span className="inline-block ml-1 group-hover:ml-2 transition-all">→</span>
+                              </button>
+                            </motion.div>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Bottom tag chips */}
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 1.0, duration: 0.6 }}
+                      className="absolute -bottom-12 flex gap-6"
+                    >
+                      {["Growth", "Excellence", "Transformation", "Passion"].map((tag) => (
+                        <motion.span
+                          key={tag}
+                          className="text-[9px] font-mono tracking-[0.3em] text-[#8a8a8a]/70"
+                          whileHover={{ color: "#003B46", y: -2 }}
+                        >
+                          {tag}
+                        </motion.span>
+                      ))}
+                    </motion.div>
+                  </motion.div>
                 ) : step === 3 ? (
                   /* Platforms Circular Card Display */
                   <motion.div
@@ -888,7 +1053,7 @@ export default function OptimindLanding() {
               <div className="flex items-end justify-between mb-8">
                 <div>
                   <span className="text-[11px] font-mono tracking-widest text-[#8a8a8a] block mb-2">
-                    02 / 04
+                    02 / 05
                   </span>
                   <h2 className="text-3xl font-bold tracking-tight text-[#1a1a1a]">
                     WHAT WE OFFER
