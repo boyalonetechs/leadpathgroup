@@ -3,6 +3,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Star, Lightbulb, Headset, ChevronRight } from "lucide-react";
+import Image from "next/image";
 
 const NAV_ITEMS = ["HOME", "SERVICES", "WORK", "PLANS", "TEAM", "CONTACT"];
 
@@ -156,6 +158,231 @@ const CORE_VALUES = [
   },
 ];
 
+// ─── MetaLeafPage Hero Component ───────────────────────────────────
+function MetaLeafPage({ activeNav, setStep, setSubStep, setTeamIndex }: { activeNav: string; setStep: (s: number) => void; setSubStep: (s: number) => void; setTeamIndex: (s: number) => void }) {
+  return (
+    <main className="relative min-h-screen w-full overflow-hidden bg-[#b8c9d4] rounded-4xl">
+      <style>{`
+        .font-inter {
+          font-family: "Inter", sans-serif;
+        }
+
+        .liquid-glass-nav {
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.28) 0%,
+            rgba(255, 255, 255, 0.08) 100%
+          );
+          backdrop-filter: blur(20px) saturate(140%);
+          -webkit-backdrop-filter: blur(20px) saturate(140%);
+          border: 1px solid rgba(255, 255, 255, 0.38);
+          border-top: 1px solid rgba(255, 255, 255, 0.65);
+          box-shadow:
+            0 1px 0 0 rgba(255, 255, 255, 0.2) inset,
+            0 8px 24px -8px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card {
+          background: rgba(255, 255, 255, 0.15);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.25);
+          box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .connect-dot {
+          box-shadow:
+            0 0 0 2px rgba(255, 255, 255, 0.49),
+            0 0 0 4px rgba(255, 255, 255, 0.1);
+        }
+
+        .text-hero {
+          text-shadow: 0 2px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-gradient {
+          background: linear-gradient(to bottom, transparent 0%, rgba(165, 184, 197, 0.4) 100%);
+        }
+      `}</style>
+
+      <section className="relative w-full h-[100vh] min-h-[560px] ">
+        <div className="absolute translate-y-20 inset-0 z-0 mx-5">
+          <Image
+            src="/leadpath.png"
+            alt="VR Headset Hero"
+            fill
+            className="object-cover object-center"
+            priority
+            quality={100}
+          />
+          <div className="absolute inset-0 hero-gradient" />
+        </div>
+
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 pt-6">
+          <div className="flex items-center justify-between">
+            <div className="liquid-glass-nav flex items-center gap-2 px-5 py-2 rounded-4xl">
+              <div className="w-5 h-5 border-2 border-gray-800/80 rounded-2xl" />
+              <span className="text-gray-800 font-bold text-lg tracking-tight font-unbounded">
+                LEADPATH
+              </span>
+            </div>
+            <div className="hidden md:flex liquid-glass-nav items-center gap-8 px-8 py-3 rounded-4xl">
+              {NAV_ITEMS.map((item) => (
+                <button
+                  key={item}
+                  onClick={() => {
+                    if (item === "HOME") { setStep(0); setSubStep(0); }
+                    if (item === "SERVICES") { setStep(3); }
+                    if (item === "WORK") { setStep(4); setSubStep(0); }
+                    if (item === "TEAM") { setStep(5); setTeamIndex(0); }
+                  }}
+                  className={`relative text-sm font-semibold transition-colors duration-300 ${
+                    activeNav === item ? "text-gray-900" : "text-gray-700"
+                  } hover:text-gray-900 font-inter`}
+                >
+                  {item}
+                  {activeNav === item && (
+                    <div className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gray-800 rounded-full" />
+                  )}
+                </button>
+              ))}
+            </div>
+            <button className="hidden md:block liquid-glass-nav px-6 py-3 rounded-4xl text-gray-800 text-sm font-semibold hover:bg-white/30 transition-all font-inter">
+              Get Started
+            </button>
+          </div>
+        </div>
+
+        <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 -mt-16">
+          <div className="relative w-full max-w-6xl mx-auto">
+            <h1 className="text-hero text-[clamp(3rem,8vw,7.5rem)] font-black text-white tracking-tight leading-none font-inter absolute top-0 left-0 md:left-4">
+              FUTURE
+            </h1>
+
+            <h1 className="text-hero text-[clamp(3rem,8vw,7.5rem)] font-black text-white tracking-tight leading-none font-inter absolute bottom-0 right-0 md:right-4">
+              VISION
+            </h1>
+          </div>
+
+          <div className="absolute left-4 md:left-12 bottom-32 -translate-y-60 md:bottom-40 z-20">
+            <div className="glass-card rounded-2xl p-5 flex items-center gap-5 max-w-[380px]">
+              <div className="w-24 h-24 bg-white/30 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
+                <Headset className="w-12 h-12 text-gray-700" />
+              </div>
+              <div className="flex flex-col gap-0.5">
+                <span className="text-[12px] text-gray-800 uppercase tracking-wider font-bold font-inter">
+                  Prism VR
+                </span>
+                <span className="text-[12px] text-gray-800 uppercase tracking-wider font-bold font-inter">
+                  Headset
+                </span>
+                <span className="text-[12px] text-gray-800 uppercase tracking-wider font-bold font-inter">
+                  Concept
+                </span>
+              </div>
+            </div>
+            <div className="absolute -right-2 top-1/2 w-3 h-3 bg-white rounded-full connect-dot -translate-y-1/2" />
+          </div>
+
+          <div className="absolute right-4 md:right-16 top-28 translate-y-70 md:top-32 z-20">
+            <div className="glass-card rounded-2xl p-4 flex items-center gap-4 max-w-[360px]">
+              <div className="flex flex-col gap-2">
+                <span className="text-[14px] text-gray-700 uppercase tracking-wider font-bold font-inter leading-tight">
+                  creating sustainable pathways for your success
+                </span>
+                <span className="text-[10px] text-gray-500 font-medium font-inter normal-case leading-normal">
+                  We have the strength, skill and savvy to give that giant leap
+                  forward.
+                </span>
+              </div>
+              <div className="w-26 h-26 bg-white/30 rounded-xl flex items-center justify-center overflow-hidden flex-shrink-0 shadow-sm">
+                <div className="w-12 h-12 bg-gray-800 rounded-full relative">
+                  <div className="absolute inset-0 bg-gradient-to-br from-gray-600 to-gray-900 rounded-full" />
+                </div>
+              </div>
+            </div>
+            <div className="absolute -left-2 top-1/2 w-3 h-3 bg-white rounded-full connect-dot -translate-y-1/2" />
+          </div>
+        </div>
+
+        <div className="absolute bottom-[230px] left-1/2 z-40 -translate-x-1/2 transform"></div>
+
+        <div className="relative hiddenn z-30 grid h-[260px] w-full grid-cols-12 gap-0 bg-transparent px-2 pb-2">
+          <div
+            className="col-span-4 bg-white/95 px-8 pt-10 pb-6 shadow-inner flex flex-col justify-between"
+            style={{ clipPath: "polygon(0 0, 88% 0, 100% 100%, 0 100%)" }}
+          >
+            <div className="flex gap-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-transparent">
+                <span className="text-xs">🕶️</span>
+              </div>
+              <div className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-transparent">
+                <span className="text-xs">💡</span>
+              </div>
+            </div>
+            <div>
+              <p className="max-w-[240px] text-[15px] font-semibold tracking-tight text-neutral-900">
+                Empowering Businesses With Next-Generation VR Technology.
+              </p>
+              <a
+                href="#"
+                className="mt-4 inline-block text-xs font-bold underline text-neutral-900"
+              >
+                Learn More
+              </a>
+            </div>
+          </div>
+
+          <div
+            className="col-span-4 bg-white/80 px-10 pt-10 pb-6 text-center backdrop-blur-md flex flex-col justify-between items-center"
+            style={{ clipPath: "polygon(8% 0, 92% 0, 100% 100%, 0 100%)" }}
+          >
+            <div className="max-w-[280px]">
+              <h3 className="text-xl font-medium tracking-tight text-neutral-900">
+                Discover Advanced VR Innovation
+              </h3>
+              <p className="mt-3 text-[10px] leading-relaxed text-neutral-500">
+                Step Into Immersive Virtual Worlds And Experience
+                Next-Generation Innovation Through Cutting-Edge VR
+              </p>
+            </div>
+            <div className="h-1 w-12 bg-neutral-300 rounded-full" />
+          </div>
+
+          <div
+            className="col-span-4 bg-white/95 px-10 pt-10 pb-6 flex flex-col justify-between"
+            style={{ clipPath: "polygon(12% 0, 100% 0, 100% 100%, 0 100%)" }}
+          >
+            <div className="flex items-center gap-1">
+              <span className="text-yellow-400 text-sm">★</span>
+              <span className="text-lg font-bold text-neutral-900">4.9</span>
+            </div>
+            <div>
+              <div className="flex items-center gap-3">
+                <div className="flex -space-x-2 overflow-hidden">
+                  <div className="inline-block h-7 w-7 rounded-full bg-neutral-300 ring-2 ring-white" />
+                  <div className="inline-block h-7 w-7 rounded-full bg-neutral-400 ring-2 ring-white" />
+                  <div className="inline-block h-7 w-7 rounded-full bg-neutral-500 ring-2 ring-white" />
+                </div>
+                <div className="text-lg font-extrabold tracking-tight text-neutral-900">
+                  750+{" "}
+                  <span className="text-[10px] font-normal text-neutral-400 tracking-normal ml-0.5">
+                    Reviews
+                  </span>
+                </div>
+              </div>
+              <p className="mt-2 max-w-[220px] text-[10px] leading-relaxed text-neutral-500">
+                The perfect VR team to build immersive worlds you can truly
+                experience.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export default function OptimindLanding() {
   // Main structural steps: 0 = Hero, 1 = Agency, 2 = Offerings (horizontal scroll), 3 = Team
   const [step, setStep] = useState(0);
@@ -182,20 +409,13 @@ export default function OptimindLanding() {
             isTransitioning.current = false;
           }, 1000);
         } else if (step === 1) {
-          if (subStep < 4) {
-            setSubStep((prev) => prev + 1);
-            setTimeout(() => {
-              isTransitioning.current = false;
-            }, 900);
-          } else {
-            setStep(2);
-            setSubStep(0);
-            setTimeout(() => {
-              isTransitioning.current = false;
-            }, 1000);
-          }
+          setStep(2);
+          setSubStep(0);
+          setTimeout(() => {
+            isTransitioning.current = false;
+          }, 1000);
         } else if (step === 2) {
-          if (subStep < 2) {
+          if (subStep < 4) {
             setSubStep((prev) => prev + 1);
             setTimeout(() => {
               isTransitioning.current = false;
@@ -215,42 +435,68 @@ export default function OptimindLanding() {
             }, 900);
           } else {
             setStep(4);
-            setTeamIndex(0);
+            setSubStep(0);
             setTimeout(() => {
               isTransitioning.current = false;
             }, 1000);
           }
         } else if (step === 4) {
+          if (subStep < 2) {
+            setSubStep((prev) => prev + 1);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 900);
+          } else {
+            setStep(5);
+            setTeamIndex(0);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 1000);
+          }
+        } else if (step === 5) {
           if (teamIndex < TEAM_MEMBERS.length - 1) {
             setTeamIndex((prev) => prev + 1);
             setTimeout(() => {
               isTransitioning.current = false;
             }, 800);
           } else {
-            setStep(5);
+            setStep(6);
             setTimeout(() => {
               isTransitioning.current = false;
             }, 1000);
           }
-        } else if (step === 5) {
+        } else if (step === 6) {
           setTimeout(() => {
             isTransitioning.current = false;
           }, 1000);
         }
       } else {
         // --- SCROLLING UP ---
-        if (step === 5) {
-          setStep(4);
+        if (step === 6) {
+          setStep(5);
           setTeamIndex(TEAM_MEMBERS.length - 1);
           setTimeout(() => {
             isTransitioning.current = false;
           }, 1000);
-        } else if (step === 4) {
+        } else if (step === 5) {
           if (teamIndex > 0) {
             setTeamIndex((prev) => prev - 1);
             setTimeout(() => {
               isTransitioning.current = false;
             }, 800);
+          } else {
+            setStep(4);
+            setSubStep(2);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 1000);
+          }
+        } else if (step === 4) {
+          if (subStep > 0) {
+            setSubStep((prev) => prev - 1);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 900);
           } else {
             setStep(3);
             setSubStep(2);
@@ -285,17 +531,10 @@ export default function OptimindLanding() {
             }, 1000);
           }
         } else if (step === 1) {
-          if (subStep > 0) {
-            setSubStep((prev) => prev - 1);
-            setTimeout(() => {
-              isTransitioning.current = false;
-            }, 900);
-          } else {
-            setStep(0);
-            setTimeout(() => {
-              isTransitioning.current = false;
-            }, 1000);
-          }
+          setStep(0);
+          setTimeout(() => {
+            isTransitioning.current = false;
+          }, 1000);
         } else {
           isTransitioning.current = false;
         }
@@ -307,13 +546,13 @@ export default function OptimindLanding() {
   }, [step, subStep, teamIndex]);
 
   const activeNav =
-    step === 5
+    step === 6
       ? "PLANS"
-      : step === 4
+      : step === 5
         ? "TEAM"
-        : step === 3
+        : step === 4
           ? "WORK"
-          : step === 2
+          : step === 3
             ? "SERVICES"
             : "HOME";
   const currentMember = TEAM_MEMBERS[teamIndex];
@@ -325,15 +564,38 @@ export default function OptimindLanding() {
   const currentPlatformGroup = PLATFORM_GROUPS[subStep] || [];
 
   return (
-    <div className="relative flex h-screen w-screen flex-col justify-between bg-[#e6e6e6] px-16 py-12 font-sans select-none antialiased overflow-hidden">
-      {/* 1. Header Navigation */}
-      <header className="flex items-center justify-between z-20">
-        <div className="text-sm font-black tracking-[0.25em] text-[#1a1a1a]">
+    <div className="relative w-screen bg-[#e6e6e6] font-sans select-none antialiased">
+      <AnimatePresence mode="popLayout">
+        {step === 0 ? (
+          <motion.div
+            key="hero"
+            layout
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <MetaLeafPage activeNav={activeNav} setStep={setStep} setSubStep={setSubStep} setTeamIndex={setTeamIndex} />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="main"
+            layout
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="flex h-screen w-full flex-col justify-between px-16 py-12 overflow-hidden">
+        {/* 1. Header Navigation */}
+      <motion.header layout className="flex items-center justify-between z-20">
+        <motion.div layoutId="brand" className="text-sm font-black tracking-[0.25em] text-[#1a1a1a]">
           LEADPATH
-        </div>
+        </motion.div>
         <nav className="flex items-center gap-10">
           {NAV_ITEMS.map((item) => (
-            <button
+            <motion.button
+              layoutId={`nav-${item}`}
               key={item}
               onClick={() => {
                 if (item === "HOME") {
@@ -341,14 +603,14 @@ export default function OptimindLanding() {
                   setSubStep(0);
                 }
                 if (item === "SERVICES") {
-                  setStep(2);
+                  setStep(3);
                 }
                 if (item === "WORK") {
-                  setStep(3);
+                  setStep(4);
                   setSubStep(0);
                 }
                 if (item === "TEAM") {
-                  setStep(4);
+                  setStep(5);
                   setTeamIndex(0);
                 }
               }}
@@ -364,23 +626,23 @@ export default function OptimindLanding() {
                   transition={{ type: "spring", stiffness: 120, damping: 20 }}
                 />
               )}
-            </button>
+            </motion.button>
           ))}
         </nav>
-      </header>
+      </motion.header>
 
       {/* 2. Main Body Interactive Area */}
       <main className="relative flex items-center flex-grow z-10 my-10 max-w-[1440px] w-full mx-auto h-[72vh]">
         {/* Layout Sections 0, 1, and 3: Structural Split Layouts */}
         <AnimatePresence mode="wait">
-          {step !== 2 && (
+          {step !== 3 && (
             <motion.div
               key={
-                step === 5
+                step === 6
                   ? "values-container"
-                  : step === 4
+                  : step === 5
                     ? "team-container"
-                    : step === 3
+                    : step === 4
                       ? "platform-container"
                       : "split-container"
               }
@@ -394,9 +656,9 @@ export default function OptimindLanding() {
               <motion.div
                 animate={{
                   y:
-                    step === 1 && subStep === 3
+                    step === 2 && subStep === 3
                       ? 140
-                      : step === 1 && subStep === 4
+                      : step === 2 && subStep === 4
                         ? 220
                         : 0,
                   opacity: 1,
@@ -405,20 +667,22 @@ export default function OptimindLanding() {
                 className="col-span-6 flex flex-col justify-center h-full pr-16 z-10"
               >
                 <span className="text-[11px] font-mono tracking-widest text-[#8a8a8a] mb-6">
-                  {step === 0
-                    ? "01 / 05"
-                    : step === 1
-                      ? `02 / 05 • STAGE 1.${subStep}`
-                      : step === 3
-                        ? `03 / 05 • WORK ${subStep + 1}`
-                        : step === 4
-                          ? `04 / 05 • TEAM ${teamIndex + 1}`
-                          : "05 / 05"}
+                  {step === 1
+                    ? "01 / 06"
+                    : step === 2
+                      ? `02 / 06 • STAGE 1.${subStep}`
+                      : step === 4
+                        ? `03 / 06 • WORK ${subStep + 1}`
+                        : step === 5
+                          ? `04 / 06 • TEAM ${teamIndex + 1}`
+                          : step === 6
+                            ? "05 / 06"
+                            : ""}
                 </span>
 
                 <div className="h-[200px] flex flex-col justify-start">
                   <AnimatePresence mode="wait">
-                    {step === 0 ? (
+                    {step === 1 ? (
                       <motion.h1
                         key="hero-text"
                         initial={{ opacity: 0, y: 15 }}
@@ -429,7 +693,7 @@ export default function OptimindLanding() {
                       >
                         GROWING <br /> SMARTER WITH STRATEGY
                       </motion.h1>
-                    ) : step === 1 ? (
+                    ) : step === 2 ? (
                       <motion.h1
                         key={`agency-text-${subStep}`}
                         initial={{ opacity: 0, y: 15 }}
@@ -465,7 +729,7 @@ export default function OptimindLanding() {
                           </>
                         )}
                       </motion.h1>
-                    ) : step === 3 ? (
+                    ) : step === 4 ? (
                       <motion.h1
                         key={`platform-text-${subStep}`}
                         initial={{ opacity: 0, y: 15 }}
@@ -490,7 +754,7 @@ export default function OptimindLanding() {
                           </>
                         )}
                       </motion.h1>
-                    ) : step === 5 ? (
+                    ) : step === 6 ? (
                       <motion.h1
                         key="values-heading"
                         initial={{ opacity: 0, y: 15 }}
@@ -522,7 +786,7 @@ export default function OptimindLanding() {
 
                 <div className="h-[80px] mt-4">
                   <AnimatePresence mode="wait">
-                    {step === 0 ? (
+                    {step === 1 ? (
                       <motion.p
                         key="desc-0"
                         initial={{ opacity: 0 }}
@@ -534,7 +798,7 @@ export default function OptimindLanding() {
                         consulting companies with specialization in Career and
                         Business Education and Development.
                       </motion.p>
-                    ) : step === 1 ? (
+                    ) : step === 2 ? (
                       <motion.p
                         key={`desc-1-${subStep}`}
                         initial={{ opacity: 0 }}
@@ -553,7 +817,7 @@ export default function OptimindLanding() {
                         {subStep === 4 &&
                           "Whether you're navigating career choices, building a stronger team, or scaling your business — we help you find clarity. Scroll once more to explore our services."}
                       </motion.p>
-                    ) : step === 3 ? (
+                    ) : step === 4 ? (
                       <motion.p
                         key={`desc-platform-${subStep}`}
                         initial={{ opacity: 0 }}
@@ -568,7 +832,7 @@ export default function OptimindLanding() {
                         {subStep === 2 &&
                           "Hands-on training and productivity programs that drive measurable business growth, sales results, and market impact."}
                       </motion.p>
-                    ) : step === 5 ? (
+                    ) : step === 6 ? (
                       <motion.p
                         key="values-desc"
                         initial={{ opacity: 0 }}
@@ -596,7 +860,7 @@ export default function OptimindLanding() {
 
                 {/* Bottom Interactive Trigger Area */}
                 <div className="h-12 mt-10">
-                  {step === 0 && (
+                  {step === 1 && (
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -611,21 +875,7 @@ export default function OptimindLanding() {
                       </button>
                     </motion.div>
                   )}
-                  {step === 1 && (
-                    <div className="flex gap-2">
-                      {[0, 1, 2].map((i) => (
-                        <div
-                          key={i}
-                          className={`h-1 rounded-full transition-all duration-500 ${
-                            i === subStep
-                              ? "w-6 bg-[#003B46]"
-                              : "w-2 bg-[#1a1a1a]/20"
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  )}
-                  {step === 3 && (
+                  {step === 2 && (
                     <div className="flex gap-2">
                       {[0, 1, 2].map((i) => (
                         <div
@@ -640,6 +890,20 @@ export default function OptimindLanding() {
                     </div>
                   )}
                   {step === 4 && (
+                    <div className="flex gap-2">
+                      {[0, 1, 2].map((i) => (
+                        <div
+                          key={i}
+                          className={`h-1 rounded-full transition-all duration-500 ${
+                            i === subStep
+                              ? "w-6 bg-[#003B46]"
+                              : "w-2 bg-[#1a1a1a]/20"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  )}
+                  {step === 5 && (
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -666,16 +930,16 @@ export default function OptimindLanding() {
               {/* Right Side Visual Engine Frame */}
               <div
                 className={`relative h-full transition-all duration-1000 ease-in-out ${
-                  step === 0
+                  step === 1
                     ? "col-span-6 flex justify-end"
-                    : step === 1
+                    : step === 2
                       ? "col-span-12 flex justify-center scale-115"
-                      : step === 5
+                      : step === 6
                         ? "col-span-6 flex justify-end"
                         : "col-span-6"
                 }`}
               >
-                {step === 4 ? (
+                {step === 5 ? (
                   <div className="absolute top-1/2 -translate-y-1/2 -right-48 w-[640px] h-[640px] flex items-center justify-center">
                     <div className="absolute inset-0 rounded-full border-2 border-dashed border-neutral-400/20" />
                     <div className="absolute w-[80%] h-[80%] rounded-full border border-dashed border-neutral-400/10" />
@@ -712,7 +976,7 @@ export default function OptimindLanding() {
                       </AnimatePresence>
                     </div>
                   </div>
-                ) : step === 5 ? (
+                ) : step === 6 ? (
                   /* Core Values — Luxury Fan Reveal */
                   <motion.div
                     key="values-visual"
@@ -873,7 +1137,7 @@ export default function OptimindLanding() {
                       ))}
                     </motion.div>
                   </motion.div>
-                ) : step === 3 ? (
+                ) : step === 4 ? (
                   /* Platforms Circular Card Display */
                   <motion.div
                     key="platform-visual"
@@ -954,26 +1218,26 @@ export default function OptimindLanding() {
                   </motion.div>
                 ) : (
                   /* Standard / Multi-Stage Interactive Canvas */
-                  <motion.div
+                    <motion.div
                     layoutId="meshSphere"
                     animate={{
-                      // Core system container shifts right and up together during Step 1.2+
+                      // Core system container shifts right and up together during Step 2.2+
                       y:
-                        step === 1 && subStep === 2
+                        step === 2 && subStep === 2
                           ? -90
-                          : step === 1 && subStep === 3
+                          : step === 2 && subStep === 3
                             ? 160
-                            : step === 1 && subStep === 4
+                            : step === 2 && subStep === 4
                               ? -40
                               : 0,
-                      x: step === 1 && subStep === 2 ? 140 : 0,
+                      x: step === 2 && subStep === 2 ? 140 : 0,
                       scale:
-                        step === 1 && subStep === 4
+                        step === 2 && subStep === 4
                           ? 1.4
-                          : step === 1
+                          : step === 2
                             ? 1.15
                             : 1,
-                      rotate: step === 1 && subStep === 4 ? 45 : 0,
+                      rotate: step === 2 && subStep === 4 ? 45 : 0,
                     }}
                     transition={{ type: "spring", stiffness: 70, damping: 20 }}
                     className="relative w-[500px] h-[500px] flex items-center justify-center"
@@ -984,8 +1248,8 @@ export default function OptimindLanding() {
                     {/* Primary Particle Mesh Ring Base (Core A) */}
                     <motion.div
                       animate={{
-                        opacity: step === 1 && subStep === 4 ? 0.15 : 1,
-                        x: step === 1 && subStep === 2 ? -120 : 0,
+                        opacity: step === 2 && subStep === 4 ? 0.15 : 1,
+                        x: step === 2 && subStep === 2 ? -120 : 0,
                       }}
                       transition={{
                         type: "spring",
@@ -1001,9 +1265,9 @@ export default function OptimindLanding() {
                       </div>
                     </motion.div>
 
-                    {/* Stage 1.1+ Float In & Translation Shifts (Core B) */}
+                    {/* Stage 2.1+ Float In & Translation Shifts (Core B) */}
                     <AnimatePresence>
-                      {step === 1 && subStep >= 1 && (
+                      {step === 2 && subStep >= 1 && (
                         <motion.div
                           initial={{ opacity: 0, x: 400, y: -300, scale: 0.2 }}
                           animate={{
@@ -1031,7 +1295,7 @@ export default function OptimindLanding() {
 
                     {/* High Premium Telemetry Grid Panel */}
                     <AnimatePresence>
-                      {step === 1 && subStep === 1 && (
+                      {step === 2 && subStep === 1 && (
                         <motion.div
                           initial={{
                             opacity: 0,
@@ -1063,7 +1327,7 @@ export default function OptimindLanding() {
 
                     {/* Premium Background Interaction Matrix */}
                     <AnimatePresence>
-                      {step === 1 && subStep === 4 && (
+                      {step === 2 && subStep === 4 && (
                         <motion.div
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
@@ -1097,7 +1361,7 @@ export default function OptimindLanding() {
 
         {/* Layout Section 2: Horizontal Services Slider */}
         <AnimatePresence>
-          {step === 2 && (
+          {step === 3 && (
             <motion.div
               initial={{ opacity: 0, y: 120 }}
               animate={{ opacity: 1, y: 0 }}
@@ -1169,13 +1433,17 @@ export default function OptimindLanding() {
       {/* 3. Sticky Bottom Controls */}
       <footer className="flex items-center justify-between z-20 pt-6 border-t border-neutral-300/40 max-w-[1440px] w-full mx-auto">
         <div className="w-32">
-          {step === 0 && (
-            <p className="text-[10px] leading-relaxed text-[#7a7a7a] max-w-[200px]">
-              Creating sustainable pathways for your success.
-            </p>
-          )}
+          {step === 1 && (
+              <p className="text-[10px] leading-relaxed text-[#7a7a7a] max-w-[200px]">
+                Creating sustainable pathways for your success.
+              </p>
+            )}
+          </div>
+        </footer>
         </div>
-      </footer>
+        </motion.div>
+      )}
+    </AnimatePresence>
     </div>
   );
 }

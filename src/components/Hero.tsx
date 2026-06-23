@@ -37,7 +37,7 @@ const bottomCards = [
 
 export default function MetaLeafPage() {
   return (
-    <main className="relative min-h-screen w-full overflow-hidden bg-[#b8c9d4]">
+    <main className="relative min-h-screen w-full overflow-hidden bg-[#b8c9d4] rounded-4xl">
       {/* ─── Global Styles for precise shapes ─────────────────── */}
       <style>{`
         .font-inter {
@@ -148,7 +148,8 @@ export default function MetaLeafPage() {
                   creating sustainable pathways for your success
                 </span>
                 <span className="text-[10px] text-gray-500 font-medium font-inter normal-case leading-normal">
-                  We have the strength, skill and savvy to give that giant leap forward.
+                  We have the strength, skill and savvy to give that giant leap
+                  forward.
                 </span>
               </div>
               <div className="w-26 h-26 bg-white/30 rounded-xl flex items-center justify-center overflow-hidden flex-shrink-0 shadow-sm">
@@ -162,19 +163,16 @@ export default function MetaLeafPage() {
           </div>
 
           {/* ─── Buy Now Button (Floating Pill) ─── */}
-            
         </div>
         {/* Floating Call to Action Pill */}
-        <div className="absolute bottom-[230px] left-1/2 z-40 -translate-x-1/2 transform">
-        </div>
+        <div className="absolute bottom-[230px] left-1/2 z-40 -translate-x-1/2 transform"></div>
 
         {/* Lower Polygon Three-Card Grid Layout using clip-path */}
         <div className="relative hiddenn z-30 grid h-[260px] w-full grid-cols-12 gap-0 bg-transparent px-2 pb-2">
-          
           {/* Left Polygon Card */}
-          <div  
+          <div
             className="col-span-4 bg-white/95 px-8 pt-10 pb-6 shadow-inner flex flex-col justify-between"
-            style={{ clipPath: 'polygon(0 0, 88% 0, 100% 100%, 0 100%)' }}
+            style={{ clipPath: "polygon(0 0, 88% 0, 100% 100%, 0 100%)" }}
           >
             <div className="flex gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-transparent">
@@ -188,30 +186,36 @@ export default function MetaLeafPage() {
               <p className="max-w-[240px] text-[15px] font-semibold tracking-tight text-neutral-900">
                 Empowering Businesses With Next-Generation VR Technology.
               </p>
-              <a href="#" className="mt-4 inline-block text-xs font-bold underline text-neutral-900">Learn More</a>
+              <a
+                href="#"
+                className="mt-4 inline-block text-xs font-bold underline text-neutral-900"
+              >
+                Learn More
+              </a>
             </div>
           </div>
 
           {/* Center Trapezoid Polygon Card */}
-          <div  
+          <div
             className="col-span-4 bg-white/80 px-10 pt-10 pb-6 text-center backdrop-blur-md flex flex-col justify-between items-center"
-            style={{ clipPath: 'polygon(8% 0, 92% 0, 100% 100%, 0 100%)' }}
+            style={{ clipPath: "polygon(8% 0, 92% 0, 100% 100%, 0 100%)" }}
           >
             <div className="max-w-[280px]">
               <h3 className="text-xl font-medium tracking-tight text-neutral-900">
                 Discover Advanced VR Innovation
               </h3>
               <p className="mt-3 text-[10px] leading-relaxed text-neutral-500">
-                Step Into Immersive Virtual Worlds And Experience Next-Generation Innovation Through Cutting-Edge VR
+                Step Into Immersive Virtual Worlds And Experience
+                Next-Generation Innovation Through Cutting-Edge VR
               </p>
             </div>
             <div className="h-1 w-12 bg-neutral-300 rounded-full" />
           </div>
 
           {/* Right Polygon Card */}
-          <div  
+          <div
             className="col-span-4 bg-white/95 px-10 pt-10 pb-6 flex flex-col justify-between"
-            style={{ clipPath: 'polygon(12% 0, 100% 0, 100% 100%, 0 100%)' }}
+            style={{ clipPath: "polygon(12% 0, 100% 0, 100% 100%, 0 100%)" }}
           >
             <div className="flex items-center gap-1">
               <span className="text-yellow-400 text-sm">★</span>
@@ -226,20 +230,20 @@ export default function MetaLeafPage() {
                   <div className="inline-block h-7 w-7 rounded-full bg-neutral-500 ring-2 ring-white" />
                 </div>
                 <div className="text-lg font-extrabold tracking-tight text-neutral-900">
-                  750+ <span className="text-[10px] font-normal text-neutral-400 tracking-normal ml-0.5">Reviews</span>
+                  750+{" "}
+                  <span className="text-[10px] font-normal text-neutral-400 tracking-normal ml-0.5">
+                    Reviews
+                  </span>
                 </div>
               </div>
               <p className="mt-2 max-w-[220px] text-[10px] leading-relaxed text-neutral-500">
-                The perfect VR team to build immersive worlds you can truly experience.
+                The perfect VR team to build immersive worlds you can truly
+                experience.
               </p>
             </div>
           </div>
-
         </div>
-
       </section>
-   
-
     </main>
   );
 }
