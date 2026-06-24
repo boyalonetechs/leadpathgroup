@@ -142,6 +142,9 @@ export default function About() {
                 className="object-cover object-center"
                 quality={100}
               />
+              {card.label === "our mission" && (
+                <div className="absolute inset-0 md:hidden bg-white/10 backdrop-blur-sm z-[5]" />
+              )}
               <div className="relative z-10 flex min-h-[400px] w-full items-end justify-end px-6 pb-8">
                 <div className="max-w-xs text-right">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/70">

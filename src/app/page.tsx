@@ -3,41 +3,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Star, Lightbulb, Headset, ChevronRight } from "lucide-react";
+import { Menu, X, Star, Lightbulb, Headset, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import { TEAM_MEMBERS } from "@/data/team";
 
 const NAV_ITEMS = ["HOME", "SERVICES", "WORK", "TEAM", "CONTACT"];
-
-const TEAM_MEMBERS = [
-  {
-    id: 1,
-    name: "LUCAS ALAX",
-    role: "CEO & FOUNDER",
-    bio: "Visionary leader building transformative career and business solutions that empower individuals and organizations across Africa.",
-    imgLabel: "MEMBER A",
-  },
-  {
-    id: 2,
-    name: "EMMA WATSON",
-    role: "UI/UX DESIGNER",
-    bio: "Crafts intuitive digital experiences that bridge complex consulting frameworks with user-friendly interfaces and seamless interactions.",
-    imgLabel: "MEMBER B",
-  },
-  {
-    id: 3,
-    name: "RAJ PATEL",
-    role: "FULL STACK DEV",
-    bio: "Builds robust digital platforms powering Leadpath's learning management, job placement, and training infrastructure ecosystems.",
-    imgLabel: "MEMBER C",
-  },
-  {
-    id: 4,
-    name: "SOPHIA ROSE",
-    role: "PRODUCT MANAGER",
-    bio: "Drives product strategy across Leadpath's ecosystem of career development programs and business consulting offerings.",
-    imgLabel: "MEMBER D",
-  },
-];
 
 const OFFERING_CARDS = [
   {
@@ -231,7 +201,15 @@ function MetaLeafPage({
         <div className="relative z-20 w-full max-w-7xl mx-auto px-4 pt-6">
           <div className="flex items-center justify-between">
             <div className="liquid-glass-nav flex items-center gap-2 px-5 py-2 rounded-4xl">
-              <div className="w-5 h-5 border-2 border-gray-800/80 rounded-2xl" />
+              <div className="w-7 h-7 relative">
+                <Image
+                  src="/logo.png"
+                  alt="Leadpath"
+                  fill
+                  className="object-contain"
+                  sizes="28px"
+                />
+              </div>
               <span className="text-gray-800 font-bold text-lg tracking-tight font-unbounded">
                 LEADPATH
               </span>
@@ -272,24 +250,133 @@ function MetaLeafPage({
                 </button>
               ))}
             </div>
-            <button className="hidden md:block liquid-glass-nav px-6 py-3 rounded-4xl text-gray-800 text-sm font-semibold hover:bg-white/30 transition-all font-inter">
+            <button
+              onClick={() => setStep(7)}
+              className="hidden md:block liquid-glass-nav px-6 py-3 rounded-4xl text-gray-800 text-sm font-semibold hover:bg-white/30 transition-all font-inter"
+            >
               Get Started
+            </button>
+            <button
+              className="md:hidden liquid-glass-nav px-3 py-2 rounded-2xl text-gray-800"
+              onClick={() => {
+                setStep(1);
+                setSubStep(0);
+              }}
+            >
+              <Menu className="w-5 h-5" />
             </button>
           </div>
         </div>
 
         <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 -mt-16">
           <div className="relative w-full max-w-6xl mx-auto">
-            <h1 className="text-hero text-[clamp(3rem,8vw,7.5rem)] font-black text-white tracking-tight leading-none font-inter absolute top-0 left-0 md:left-4">
-              FUTURE
-            </h1>
+            <motion.h1
+              initial={{ opacity: 0, x: -60 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: 0.8,
+                delay: 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="text-hero text-[clamp(3rem,8vw,7.5rem)] font-black text-white tracking-tight leading-none font-inter absolute top-0 left-0 md:left-4 flex flex-col items-start"
+            >
+              <span className="relative">
+                FUTURE
+                <div className="md:hidden absolute -top-2 -right-4 w-4 h-4 bg-amber-400/30 blur-md rounded-full" />
+              </span>
+              <span className="md:hidden block mt-2 w-16 h-[3px] rounded-full bg-gradient-to-r from-amber-400/80 to-transparent" />
+              <span className="md:hidden block mt-2 text-[9px] font-mono tracking-[0.3em] text-white/60 font-normal">
+                LEADPATH GROUP
+              </span>
+              <span className="hidden md:block mt-2 w-24 h-[3px] rounded-full bg-gradient-to-r from-amber-400/60 to-transparent" />
+            </motion.h1>
 
-            <h1 className="text-hero text-[clamp(3rem,8vw,7.5rem)] font-black text-white tracking-tight leading-none font-inter absolute bottom-0 right-0 md:right-4">
-              VISION
-            </h1>
+            <motion.h1
+              initial={{ opacity: 0, x: 60 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: 0.8,
+                delay: 0.2,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="text-hero text-[clamp(3rem,8vw,7.5rem)] font-black text-white tracking-tight leading-none font-inter absolute bottom-0 right-0 md:right-4 flex flex-col items-end"
+            >
+              <span className="hidden md:block mb-2 w-24 h-[3px] rounded-full bg-gradient-to-l from-amber-400/60 to-transparent" />
+              <span className="md:hidden block mb-1 w-16 h-[3px] rounded-full bg-gradient-to-l from-amber-400/80 to-transparent" />
+              <span className="relative">
+                VISION
+                <div className="md:hidden absolute -bottom-2 -left-4 w-4 h-4 bg-amber-400/30 blur-md rounded-full" />
+              </span>
+            </motion.h1>
           </div>
 
-          <div className="absolute left-4 md:left-12 bottom-32 -translate-y-60 2xl:-translate-y-90 md:bottom-40 z-20">
+          {/* Mobile Hero Box */}
+          <motion.div
+            initial={{ opacity: 0, y: 40, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden absolute bottom-24 left-4 right-4 z-20 mx-auto max-w-[320px]"
+          >
+            <div className="relative overflow-hidden rounded-2xl bg-white/20 backdrop-blur-2xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.12)]">
+              <div className="absolute -top-6 -right-6 w-16 h-16 bg-gradient-to-bl from-white/30 to-transparent blur-xl rounded-full" />
+              <div className="absolute -bottom-4 -left-4 w-12 h-12 bg-gradient-to-tr from-amber-200/20 to-transparent blur-lg rounded-full" />
+              <div className="relative p-5">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.6)]" />
+                  <span className="text-[8px] font-mono tracking-[0.25em] text-gray-600 font-semibold uppercase">
+                    Welcome to
+                  </span>
+                </div>
+                <p className="text-[13px] text-gray-900 font-bold font-inter leading-snug">
+                  Empowering careers &amp; businesses with strategy, skills, and
+                  sustainable growth.
+                </p>
+                <div className="w-full h-[1px] bg-gradient-to-r from-white/60 via-white/20 to-transparent my-4" />
+                <div className="flex items-center gap-3">
+                  <div className="flex -space-x-2">
+                    {["#003B46", "#D4A853", "#1a1a1a"].map((c, i) => (
+                      <div
+                        key={i}
+                        className="w-6 h-6 rounded-full border-2 border-white/80 shadow-sm"
+                        style={{ background: c }}
+                      />
+                    ))}
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-[10px] font-extrabold text-gray-900 tracking-tight font-inter leading-none">
+                      750+
+                    </span>
+                    <span className="text-[7px] text-gray-500 font-medium font-inter tracking-wide uppercase">
+                      Success Stories
+                    </span>
+                  </div>
+                  <div className="ml-auto flex">
+                    {[0, 1, 2].map((i) => (
+                      <div
+                        key={i}
+                        className="w-1 h-1 rounded-full bg-white/50 mx-[2px]"
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Desktop Bottom-Left Box */}
+          <div className="hidden lg:block absolute left-6 bottom-16 z-20">
+            <div className="glass-card rounded-2xl p-4 max-w-[220px]">
+              <span className="text-[10px] text-gray-800 font-bold tracking-wider font-inter">
+                LEADPATH GROUP
+              </span>
+              <p className="text-[9px] text-gray-600 mt-1.5 leading-relaxed font-inter">
+                Your trusted partner in career development and business
+                transformation.
+              </p>
+            </div>
+          </div>
+
+          <div className="hidden lg:block absolute left-4 md:left-12 bottom-32 -translate-y-60 2xl:-translate-y-90 md:bottom-40 z-20">
             <div className="glass-card rounded-2xl p-5 flex items-center gap-5 max-w-[380px]">
               <div className="w-24 h-24 bg-white/30 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
                 <Headset className="w-12 h-12 text-gray-700" />
@@ -309,7 +396,7 @@ function MetaLeafPage({
             <div className="absolute -right-2 top-1/2 w-3 h-3 bg-white rounded-full connect-dot -translate-y-1/2" />
           </div>
 
-          <div className="absolute right-4 md:right-16 top-28 translate-y-70 2xl:translate-y-100 md:top-32 z-20">
+          <div className="hidden lg:block absolute right-4 md:right-16 top-28 translate-y-70 2xl:translate-y-100 md:top-32 z-20">
             <div className="glass-card rounded-2xl p-4 flex items-center gap-4 max-w-[360px]">
               <div className="flex flex-col gap-2">
                 <span className="text-[14px] text-gray-700 uppercase tracking-wider font-bold font-inter leading-tight">
@@ -416,7 +503,16 @@ export default function OptimindLanding() {
   const [subStep, setSubStep] = useState(0);
 
   const [teamIndex, setTeamIndex] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isTransitioning = useRef(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
@@ -580,6 +676,265 @@ export default function OptimindLanding() {
     return () => window.removeEventListener("wheel", handleWheel);
   }, [step, subStep, teamIndex]);
 
+  // Touch/swipe support for mobile navigation
+  useEffect(() => {
+    let startY = 0;
+    let startX = 0;
+
+    const onTouchStart = (e: TouchEvent) => {
+      startY = e.touches[0].clientY;
+      startX = e.touches[0].clientX;
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (isTransitioning.current) return;
+      const dy = startY - e.changedTouches[0].clientY;
+      const dx = startX - e.changedTouches[0].clientX;
+      if (Math.abs(dy) < 50 || Math.abs(dx) > Math.abs(dy)) return;
+
+      isTransitioning.current = true;
+      const goDown = dy > 0;
+
+      if (goDown) {
+        if (step === 0) {
+          setStep(1);
+          setSubStep(0);
+        } else if (step === 1) {
+          setStep(2);
+          setSubStep(0);
+        } else if (step === 2) {
+          if (subStep < 4) setSubStep((s) => s + 1);
+          else {
+            setStep(3);
+            setSubStep(0);
+          }
+        } else if (step === 3) {
+          if (subStep < 2) setSubStep((s) => s + 1);
+          else {
+            setStep(4);
+            setSubStep(0);
+          }
+        } else if (step === 4) {
+          if (subStep < 2) setSubStep((s) => s + 1);
+          else {
+            setStep(5);
+            setTeamIndex(0);
+          }
+        } else if (step === 5) {
+          if (teamIndex < TEAM_MEMBERS.length - 1) setTeamIndex((t) => t + 1);
+          else setStep(6);
+        } else if (step === 6) setStep(7);
+      } else {
+        if (step === 7) setStep(6);
+        else if (step === 6) {
+          setStep(5);
+          setTeamIndex(TEAM_MEMBERS.length - 1);
+        } else if (step === 5) {
+          if (teamIndex > 0) setTeamIndex((t) => t - 1);
+          else {
+            setStep(4);
+            setSubStep(2);
+          }
+        } else if (step === 4) {
+          if (subStep > 0) setSubStep((s) => s - 1);
+          else {
+            setStep(3);
+            setSubStep(2);
+          }
+        } else if (step === 3) {
+          if (subStep > 0) setSubStep((s) => s - 1);
+          else {
+            setStep(2);
+            setSubStep(2);
+          }
+        } else if (step === 2) {
+          if (subStep > 0) setSubStep((s) => s - 1);
+          else {
+            setStep(1);
+            setSubStep(4);
+          }
+        } else if (step === 1) setStep(0);
+        else {
+          isTransitioning.current = false;
+          return;
+        }
+      }
+
+      setTimeout(() => {
+        isTransitioning.current = false;
+      }, 800);
+    };
+
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+    };
+  }, [step, subStep, teamIndex]);
+
+  // Keyboard navigation (ArrowDown / ArrowUp)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (isTransitioning.current) return;
+      const isDown = e.key === "ArrowDown" || e.key === "PageDown";
+      const isUp = e.key === "ArrowUp" || e.key === "PageUp";
+      if (!isDown && !isUp) return;
+
+      e.preventDefault();
+      isTransitioning.current = true;
+
+      if (isDown) {
+        if (step === 0) {
+          setStep(1);
+          setSubStep(0);
+          setTimeout(() => {
+            isTransitioning.current = false;
+          }, 1000);
+        } else if (step === 1) {
+          setStep(2);
+          setSubStep(0);
+          setTimeout(() => {
+            isTransitioning.current = false;
+          }, 1000);
+        } else if (step === 2) {
+          if (subStep < 4) {
+            setSubStep((s) => s + 1);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 900);
+          } else {
+            setStep(3);
+            setSubStep(0);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 1000);
+          }
+        } else if (step === 3) {
+          if (subStep < 2) {
+            setSubStep((s) => s + 1);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 900);
+          } else {
+            setStep(4);
+            setSubStep(0);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 1000);
+          }
+        } else if (step === 4) {
+          if (subStep < 2) {
+            setSubStep((s) => s + 1);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 900);
+          } else {
+            setStep(5);
+            setTeamIndex(0);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 1000);
+          }
+        } else if (step === 5) {
+          if (teamIndex < TEAM_MEMBERS.length - 1) {
+            setTeamIndex((t) => t + 1);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 800);
+          } else {
+            setStep(6);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 1000);
+          }
+        } else if (step === 6) {
+          setStep(7);
+          setTimeout(() => {
+            isTransitioning.current = false;
+          }, 1000);
+        } else {
+          isTransitioning.current = false;
+        }
+      } else {
+        if (step === 7) {
+          setStep(6);
+          setTimeout(() => {
+            isTransitioning.current = false;
+          }, 1000);
+        } else if (step === 6) {
+          setStep(5);
+          setTeamIndex(TEAM_MEMBERS.length - 1);
+          setTimeout(() => {
+            isTransitioning.current = false;
+          }, 1000);
+        } else if (step === 5) {
+          if (teamIndex > 0) {
+            setTeamIndex((t) => t - 1);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 800);
+          } else {
+            setStep(4);
+            setSubStep(2);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 1000);
+          }
+        } else if (step === 4) {
+          if (subStep > 0) {
+            setSubStep((s) => s - 1);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 900);
+          } else {
+            setStep(3);
+            setSubStep(2);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 1000);
+          }
+        } else if (step === 3) {
+          if (subStep > 0) {
+            setSubStep((s) => s - 1);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 900);
+          } else {
+            setStep(2);
+            setSubStep(2);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 1000);
+          }
+        } else if (step === 2) {
+          if (subStep > 0) {
+            setSubStep((s) => s - 1);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 900);
+          } else {
+            setStep(1);
+            setSubStep(4);
+            setTimeout(() => {
+              isTransitioning.current = false;
+            }, 1000);
+          }
+        } else if (step === 1) {
+          setStep(0);
+          setTimeout(() => {
+            isTransitioning.current = false;
+          }, 1000);
+        } else {
+          isTransitioning.current = false;
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [step, subStep, teamIndex]);
+
   const activeNav =
     step === 7
       ? "CONTACT"
@@ -628,19 +983,30 @@ export default function OptimindLanding() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="flex h-screen w-full flex-col justify-between px-16 py-12 overflow-hidden">
+            <div className="flex h-screen w-full flex-col justify-between px-4 md:px-8 lg:px-16 py-4 md:py-6 lg:py-12 overflow-hidden">
               {/* 1. Header Navigation */}
               <motion.header
                 layout
-                className="flex items-center justify-between z-20 bg-transparent backdrop-blur-sm rounded-2xl px-6 py-3 -mt-3"
+                className="flex items-center justify-between z-20 bg-transparent backdrop-blur-sm rounded-2xl px-4 md:px-5 lg:px-6 py-2 md:py-2.5 lg:py-3 -mt-2 md:-mt-2.5 lg:-mt-3"
               >
                 <motion.div
                   layoutId="brand"
-                  className="text-sm font-black tracking-[0.25em] text-[#1a1a1a]"
+                  className="flex items-center gap-2"
                 >
-                  LEADPATH
+                  <div className="w-7 h-7 relative">
+                    <Image
+                      src="/logo.png"
+                      alt="Leadpath"
+                      fill
+                      className="object-contain"
+                      sizes="28px"
+                    />
+                  </div>
+                  <span className="text-sm font-black tracking-[0.25em] text-[#1a1a1a]">
+                    LEADPATH
+                  </span>
                 </motion.div>
-                <nav className="flex items-center gap-10">
+                <nav className="hidden md:flex items-center gap-4 md:gap-6 lg:gap-10">
                   {NAV_ITEMS.map((item) => (
                     <motion.button
                       layoutId={`nav-${item}`}
@@ -685,10 +1051,69 @@ export default function OptimindLanding() {
                     </motion.button>
                   ))}
                 </nav>
+                <button
+                  className="md:hidden relative z-50 p-2 text-[#1a1a1a]"
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                >
+                  {mobileMenuOpen ? (
+                    <X className="w-5 h-5" />
+                  ) : (
+                    <Menu className="w-5 h-5" />
+                  )}
+                </button>
               </motion.header>
 
+              {/* Mobile Menu Overlay */}
+              {mobileMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 z-40 bg-[#e6e6e6]/95 backdrop-blur-xl md:hidden flex flex-col items-center justify-center gap-8"
+                >
+                  <button
+                    className="absolute top-6 right-6 p-2 text-[#1a1a1a]"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    <X className="w-6 h-6" />
+                  </button>
+                  {NAV_ITEMS.map((item) => (
+                    <button
+                      key={item}
+                      onClick={() => {
+                        if (item === "HOME") {
+                          setStep(0);
+                          setSubStep(0);
+                        }
+                        if (item === "SERVICES") {
+                          setStep(3);
+                        }
+                        if (item === "WORK") {
+                          setStep(4);
+                          setSubStep(0);
+                        }
+                        if (item === "TEAM") {
+                          setStep(5);
+                          setTeamIndex(0);
+                        }
+                        if (item === "CONTACT") {
+                          setStep(7);
+                          setSubStep(0);
+                        }
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`text-xl font-semibold tracking-[0.15em] transition-colors ${
+                        activeNav === item ? "text-[#1a1a1a]" : "text-[#7a7a7a]"
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+
               {/* 2. Main Body Interactive Area */}
-              <main className="relative flex items-center flex-grow z-10 my-10 max-w-[1440px] w-full mx-auto h-[72vh]">
+              <main className="relative flex items-center flex-grow z-10 my-2 md:my-4 lg:my-10 max-w-[1440px] w-full mx-auto h-[85vh] md:h-[78vh] lg:h-[72vh]">
                 {/* Layout Sections 0, 1, and 3: Structural Split Layouts */}
                 <AnimatePresence mode="wait">
                   {step !== 3 && (
@@ -706,7 +1131,7 @@ export default function OptimindLanding() {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0, y: -20 }}
                       transition={{ duration: 0.5 }}
-                      className="grid grid-cols-12 items-center w-full h-full relative"
+                      className="grid grid-cols-1 md:grid-cols-12 items-start md:items-center w-full h-full relative"
                     >
                       {/* Left Text Block Side */}
                       <motion.div
@@ -720,9 +1145,9 @@ export default function OptimindLanding() {
                           opacity: 1,
                         }}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                        className="col-span-6 flex flex-col justify-center h-full pr-16 z-10"
+                        className="md:col-span-6 flex flex-col justify-center h-auto md:h-full pr-0 md:pr-8 lg:pr-16 z-10 pt-2 md:pt-0"
                       >
-                        <span className="text-[11px] font-mono tracking-widest text-[#8a8a8a] mb-6">
+                        <span className="text-[11px] font-mono tracking-widest text-[#8a8a8a] mb-3 md:mb-4 lg:mb-6">
                           {step === 1
                             ? "01 / 07"
                             : step === 2
@@ -738,7 +1163,7 @@ export default function OptimindLanding() {
                                       : ""}
                         </span>
 
-                        <div className="h-[200px] flex flex-col justify-start">
+                        <div className="min-h-[100px] md:min-h-[130px] lg:min-h-[200px] flex flex-col justify-start">
                           <AnimatePresence mode="wait">
                             {step === 1 ? (
                               <motion.h1
@@ -750,7 +1175,7 @@ export default function OptimindLanding() {
                                   duration: 0.6,
                                   ease: [0.16, 1, 0.3, 1],
                                 }}
-                                className="text-[52px] font-bold leading-[1.12] tracking-tight text-[#1a1a1a]"
+                                className="text-[28px] md:text-[36px] lg:text-[52px] font-bold leading-[1.12] tracking-tight text-[#1a1a1a]"
                               >
                                 GROWING <br /> SMARTER WITH STRATEGY
                               </motion.h1>
@@ -764,7 +1189,7 @@ export default function OptimindLanding() {
                                   duration: 0.6,
                                   ease: [0.16, 1, 0.3, 1],
                                 }}
-                                className="text-[40px] font-bold leading-[1.18] tracking-tight text-[#1a1a1a] max-w-[540px]"
+                                className="text-[24px] md:text-[30px] lg:text-[40px] font-bold leading-[1.18] tracking-tight text-[#1a1a1a] max-w-full md:max-w-[380px] lg:max-w-[540px]"
                               >
                                 {subStep === 0 && (
                                   <>
@@ -804,7 +1229,7 @@ export default function OptimindLanding() {
                                   duration: 0.6,
                                   ease: [0.16, 1, 0.3, 1],
                                 }}
-                                className="text-[40px] font-bold leading-[1.18] tracking-tight text-[#1a1a1a] max-w-[540px]"
+                                className="text-[24px] md:text-[30px] lg:text-[40px] font-bold leading-[1.18] tracking-tight text-[#1a1a1a] max-w-full md:max-w-[380px] lg:max-w-[540px]"
                               >
                                 {subStep === 0 && (
                                   <>
@@ -833,7 +1258,7 @@ export default function OptimindLanding() {
                                   duration: 0.6,
                                   ease: [0.16, 1, 0.3, 1],
                                 }}
-                                className="text-[44px] font-bold leading-[1.12] tracking-tight text-[#1a1a1a]"
+                                className="text-[28px] md:text-[34px] lg:text-[44px] font-bold leading-[1.12] tracking-tight text-[#1a1a1a]"
                               >
                                 GET IN <br /> TOUCH
                               </motion.h1>
@@ -847,7 +1272,7 @@ export default function OptimindLanding() {
                                   duration: 0.6,
                                   ease: [0.16, 1, 0.3, 1],
                                 }}
-                                className="text-[44px] font-bold leading-[1.12] tracking-tight text-[#1a1a1a]"
+                                className="text-[28px] md:text-[34px] lg:text-[44px] font-bold leading-[1.12] tracking-tight text-[#1a1a1a]"
                               >
                                 OUR <br /> CORE VALUES
                               </motion.h1>
@@ -865,7 +1290,7 @@ export default function OptimindLanding() {
                                 <span className="text-[10px] font-bold tracking-widest text-[#003B46] block mb-2">
                                   {currentMember.role}
                                 </span>
-                                <h1 className="text-[44px] font-black leading-[1.1] tracking-tight text-[#1a1a1a]">
+                                <h1 className="text-[28px] md:text-[34px] lg:text-[44px] font-black leading-[1.1] tracking-tight text-[#1a1a1a]">
                                   {currentMember.name}
                                 </h1>
                               </motion.div>
@@ -873,7 +1298,7 @@ export default function OptimindLanding() {
                           </AnimatePresence>
                         </div>
 
-                        <div className="h-[80px] mt-4">
+                        <div className="min-h-[60px] lg:min-h-[80px] mt-3 lg:mt-4">
                           <AnimatePresence mode="wait">
                             {step === 1 ? (
                               <motion.p
@@ -881,7 +1306,7 @@ export default function OptimindLanding() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
-                                className="text-xs text-[#5a5a5a] max-w-[380px] leading-relaxed"
+                                className="text-xs text-[#5a5a5a] max-w-full md:max-w-[380px] leading-relaxed"
                               >
                                 We have grown to become one of Africa's leading
                                 consulting companies with specialization in
@@ -893,7 +1318,7 @@ export default function OptimindLanding() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
-                                className="text-xs text-[#5a5a5a] max-w-[380px] leading-relaxed"
+                                className="text-xs text-[#5a5a5a] max-w-full md:max-w-[380px] leading-relaxed"
                               >
                                 {subStep === 0 &&
                                   "We have grown to become one of Africa's leading consulting companies with specialization in Career and Business Education and Development."}
@@ -912,7 +1337,7 @@ export default function OptimindLanding() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
-                                className="text-xs text-[#5a5a5a] max-w-[380px] leading-relaxed"
+                                className="text-xs text-[#5a5a5a] max-w-full md:max-w-[380px] leading-relaxed"
                               >
                                 {subStep === 0 &&
                                   "Platforms designed to train, connect, and empower the next generation of digital talent and creators across every sector."}
@@ -927,7 +1352,7 @@ export default function OptimindLanding() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
-                                className="text-xs text-[#5a5a5a] max-w-[380px] leading-relaxed"
+                                className="text-xs text-[#5a5a5a] max-w-full md:max-w-[380px] leading-relaxed"
                               >
                                 Reach out via WhatsApp or email, or send us a
                                 message directly.
@@ -938,7 +1363,7 @@ export default function OptimindLanding() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
-                                className="text-xs text-[#5a5a5a] max-w-[380px] leading-relaxed"
+                                className="text-xs text-[#5a5a5a] max-w-full md:max-w-[380px] leading-relaxed"
                               >
                                 The principles that guide every decision, every
                                 relationship, and every result we deliver.
@@ -959,7 +1384,7 @@ export default function OptimindLanding() {
                         </div>
 
                         {/* Bottom Interactive Trigger Area */}
-                        <div className="h-12 mt-10">
+                        <div className="h-12 mt-3 md:mt-5 lg:mt-10">
                           {step === 1 && (
                             <motion.div
                               initial={{ opacity: 0, y: 10 }}
@@ -1034,7 +1459,7 @@ export default function OptimindLanding() {
                                 SEND MESSAGE
                               </button>
                               <button className="text-[10px] font-bold tracking-widest text-[#1a1a1a] hover:underline">
-                                hello@leadpathgroup.com
+                                mail@leadpathgroup.com
                               </button>
                             </motion.div>
                           )}
@@ -1043,18 +1468,18 @@ export default function OptimindLanding() {
 
                       {/* Right Side Visual Engine Frame */}
                       <div
-                        className={`relative h-full transition-all duration-1000 ease-in-out ${
+                        className={`relative transition-all duration-1000 ease-in-out ${
                           step === 1
-                            ? "col-span-6 flex justify-end"
+                            ? "col-span-12 md:col-span-6 h-[40vh] md:h-full flex justify-center md:justify-end"
                             : step === 2
-                              ? "col-span-12 flex justify-center scale-115"
+                              ? "col-span-12 h-[40vh] md:h-full flex justify-center scale-110 md:scale-115"
                               : step === 6 || step === 7
-                                ? "col-span-6 flex justify-end"
-                                : "col-span-6"
+                                ? "col-span-12 md:col-span-6 h-[45vh] md:h-full flex justify-center md:justify-end"
+                                : "col-span-12 md:col-span-6 h-[40vh] md:h-full flex justify-center"
                         }`}
                       >
                         {step === 5 ? (
-                          <div className="absolute top-1/2 -translate-y-1/2 -right-48 w-[640px] h-[640px] flex items-center justify-center">
+                          <div className="md:absolute md:top-1/2 md:-translate-y-1/2 md:-right-24 lg:-right-48 w-[280px] md:w-[400px] lg:w-[640px] h-[280px] md:h-[400px] lg:h-[640px] flex items-center justify-center">
                             <div className="absolute inset-0 rounded-full border-2 border-dashed border-neutral-400/20" />
                             <div className="absolute w-[80%] h-[80%] rounded-full border border-dashed border-neutral-400/10" />
                             <div className="absolute inset-0 bg-gradient-to-tr from-[#003B46]/10 via-transparent to-transparent blur-[100px] rounded-full" />
@@ -1080,12 +1505,16 @@ export default function OptimindLanding() {
                                     duration: 0.8,
                                     ease: [0.16, 1, 0.3, 1],
                                   }}
-                                  className="absolute top-12 left-12 w-64 h-64 rounded-3xl bg-gradient-to-br from-white to-neutral-200 border border-white p-2 shadow-[20px_20px_50px_rgba(0,0,0,0.06)] flex flex-col justify-between overflow-hidden pointer-events-auto"
+                                  className="absolute top-8 left-8 md:top-12 md:left-12 w-48 h-48 md:w-52 md:h-52 lg:w-64 lg:h-64 rounded-3xl bg-gradient-to-br from-white to-neutral-200 border border-white p-2 shadow-[20px_20px_50px_rgba(0,0,0,0.06)] flex flex-col justify-between overflow-hidden pointer-events-auto"
                                 >
                                   <div className="w-full flex-grow rounded-2xl bg-neutral-300/60 shadow-inner flex items-center justify-center relative overflow-hidden">
-                                    <span className="text-[10px] tracking-widest text-neutral-400 font-mono font-medium">
-                                      {currentMember.imgLabel}
-                                    </span>
+                                    <Image
+                                      src={currentMember.imageUrl}
+                                      alt={currentMember.name}
+                                      fill
+                                      className="object-cover"
+                                      sizes="256px"
+                                    />
                                     <div className="absolute inset-0 bg-gradient-to-tr from-[#003B46]/20 via-transparent to-transparent opacity-60 mix-blend-overlay" />
                                   </div>
                                   <div className="p-3 pt-4">
@@ -1108,53 +1537,14 @@ export default function OptimindLanding() {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.6 }}
-                            className="relative w-full h-full flex items-center justify-center gap-10"
+                            className="relative w-full h-full flex flex-col md:flex-row items-start md:items-center justify-start md:justify-center gap-4 md:gap-6 lg:gap-10 overflow-y-auto md:overflow-visible pb-8 md:pb-0"
                           >
-                            <div className="absolute inset-0 bg-gradient-radial from-[#003B46]/10 via-transparent to-transparent blur-[120px]" />
-                            <div className="absolute w-[400px] h-[400px] rounded-full border border-[#003B46]/8 animate-[spin_90s_linear_infinite]" />
-                            <div className="absolute w-[280px] h-[280px] rounded-full border border-[#D4A853]/10 animate-[spin_60s_linear_infinite_reverse]" />
-
-                            {/* WhatsApp Card */}
-                            <div className="relative w-[320px] bg-white/80 backdrop-blur-2xl rounded-3xl border border-white/90 p-8 shadow-[0_20px_60px_rgba(0,59,70,0.08)]">
-                              <div className="absolute -top-px left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-[#25D366] to-transparent" />
-                              <div className="flex flex-col items-center text-center">
-                                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#25D366] to-[#128C7E] flex items-center justify-center mb-5 shadow-lg ring-2 ring-white/60">
-                                  <svg
-                                    viewBox="0 0 24 24"
-                                    className="w-8 h-8 fill-white"
-                                  >
-                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                                  </svg>
-                                </div>
-                                <h3 className="text-xl font-bold text-[#1a1a1a] tracking-tight mb-2">
-                                  WhatsApp
-                                </h3>
-                                <p className="text-[11px] text-[#5a5a5a] leading-relaxed max-w-[240px] mb-4">
-                                  Chat with us directly for quick responses.
-                                </p>
-                                <button className="rounded-full bg-[#25D366] px-7 py-3 text-[10px] font-bold tracking-widest text-white transition-transform active:scale-95 shadow-lg shadow-[#25D366]/30 mb-5">
-                                  CHAT ON WHATSAPP
-                                </button>
-                                <div className="w-8 h-[2px] bg-gradient-to-r from-[#D4A853] to-transparent mx-auto mb-4 rounded-full" />
-                                <div className="space-y-2.5 text-left w-full">
-                                  <div className="flex items-center gap-3 text-[10px] text-[#7a7a7a]">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#003B46]/40" />
-                                    hello@leadpathgroup.com
-                                  </div>
-                                  <div className="flex items-center gap-3 text-[10px] text-[#7a7a7a]">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#003B46]/40" />
-                                    +234 800 LEADPATH
-                                  </div>
-                                  <div className="flex items-center gap-3 text-[10px] text-[#7a7a7a]">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#003B46]/40" />
-                                    Lagos, Nigeria
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
+                            <div className="hidden md:block absolute inset-0 bg-gradient-radial from-[#003B46]/10 via-transparent to-transparent blur-[120px]" />
+                            <div className="hidden md:block absolute w-[400px] h-[400px] rounded-full border border-[#003B46]/8 animate-[spin_90s_linear_infinite]" />
+                            <div className="hidden md:block absolute w-[280px] h-[280px] rounded-full border border-[#D4A853]/10 animate-[spin_60s_linear_infinite_reverse]" />
 
                             {/* Clean Form — no border, no background, no shadow */}
-                            <div className="w-[340px]">
+                            <div className="w-full md:w-[280px] lg:w-[340px] flex-shrink-0">
                               <div className="space-y-4">
                                 <div className="grid grid-cols-2 gap-3">
                                   <div>
@@ -1280,12 +1670,24 @@ export default function OptimindLanding() {
                             ))}
 
                             {/* Fan container */}
-                            <div className="relative w-[500px] h-[560px]">
+                            <div className="relative w-full max-w-[500px] h-[300px] md:h-[400px] lg:h-[560px]">
                               {CORE_VALUES.map((value, idx) => {
                                 const fanOpen = [
-                                  { x: 0, y: -170, rotate: -3 },
-                                  { x: -180, y: 110, rotate: 9 },
-                                  { x: 180, y: 110, rotate: -9 },
+                                  {
+                                    x: 0,
+                                    y: isMobile ? -140 : -170,
+                                    rotate: -3,
+                                  },
+                                  {
+                                    x: isMobile ? -130 : -180,
+                                    y: isMobile ? 80 : 110,
+                                    rotate: 9,
+                                  },
+                                  {
+                                    x: isMobile ? 130 : 180,
+                                    y: isMobile ? 80 : 110,
+                                    rotate: -9,
+                                  },
                                 ];
                                 const o = fanOpen[idx];
                                 const PIE_LABELS = ["P", "I", "E"];
@@ -1297,14 +1699,8 @@ export default function OptimindLanding() {
                                 return (
                                   <motion.div
                                     key={value.title}
-                                    className="absolute w-[270px]"
-                                    style={{
-                                      left: "50%",
-                                      top: "50%",
-                                      marginLeft: "-135px",
-                                      marginTop: "-115px",
-                                      zIndex: 30 - idx,
-                                    }}
+                                    className="absolute w-[200px] md:w-[220px] lg:w-[270px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                                    style={{ zIndex: 30 - idx }}
                                     initial={{
                                       x: 0,
                                       y: 0,
@@ -1405,7 +1801,7 @@ export default function OptimindLanding() {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.6 }}
-                            className="relative w-[550px] h-[550px] flex items-center justify-center"
+                            className="relative w-full max-w-[550px] aspect-square flex items-center justify-center scale-[0.85] md:scale-100 mt-[-50px] md:mt-0"
                           >
                             {/* Central Core Glow */}
                             <div className="absolute inset-0 bg-gradient-to-tr from-[#003B46]/15 via-transparent to-transparent blur-[100px] rounded-full" />
@@ -1420,7 +1816,18 @@ export default function OptimindLanding() {
                                 const isSingle =
                                   currentPlatformGroup.length === 1;
                                 const angle = isSingle ? 0 : idx * 120 - 90;
-                                const radius = isSingle ? 0 : 180;
+                                const radius = isSingle
+                                  ? 0
+                                  : isMobile
+                                    ? 110
+                                    : 180;
+                                const cardScale = isSingle
+                                  ? isMobile
+                                    ? 1
+                                    : 1.3
+                                  : isMobile
+                                    ? 0.75
+                                    : 1;
                                 const x = isSingle
                                   ? 0
                                   : Math.cos((angle * Math.PI) / 180) * radius;
@@ -1439,7 +1846,7 @@ export default function OptimindLanding() {
                                     }}
                                     animate={{
                                       opacity: 1,
-                                      scale: isSingle ? 1.3 : 1,
+                                      scale: cardScale,
                                       x,
                                       y,
                                       rotate: isSingle ? 0 : idx * 8 - 8,
@@ -1505,7 +1912,7 @@ export default function OptimindLanding() {
                               stiffness: 70,
                               damping: 20,
                             }}
-                            className="relative w-[500px] h-[500px] flex items-center justify-center"
+                            className="relative w-full max-w-[500px] aspect-square flex items-center justify-center scale-125 md:scale-100 mt-[-50px] md:mt-0"
                           >
                             {/* Ambient Core Glow */}
                             <div className="absolute inset-0 bg-gradient-to-tr from-[#003B46]/20 via-transparent to-transparent blur-[90px] rounded-full" />
@@ -1525,7 +1932,7 @@ export default function OptimindLanding() {
                             >
                               <div className="w-[85%] h-[85%] rounded-full bg-gradient-to-b from-neutral-200 to-neutral-300 shadow-inner flex items-center justify-center">
                                 <span className="text-[10px] tracking-widest text-neutral-400 font-mono">
-                                  3D PARTICLES MESH
+                                  LeadPath Group
                                 </span>
                               </div>
                             </motion.div>
@@ -1562,7 +1969,7 @@ export default function OptimindLanding() {
                                 >
                                   <div className="absolute inset-0 rounded-full bg-white/10 blur-sm animate-pulse" />
                                   <span className="text-[9px] font-mono font-bold text-white tracking-widest relative z-10">
-                                    CORE B
+                                    P.I.E
                                   </span>
                                 </motion.div>
                               )}
@@ -1576,26 +1983,28 @@ export default function OptimindLanding() {
                                     opacity: 0,
                                     backdropFilter: "blur(0px)",
                                     x: 100,
+                                    y: -50,
                                   }}
                                   animate={{
                                     opacity: 1,
                                     backdropFilter: "blur(12px)",
                                     x: 0,
+                                    y: -50,
                                   }}
                                   exit={{ opacity: 0, x: -50 }}
-                                  className="absolute -right-16 top-10 p-6 rounded-2xl bg-white/40 border border-white/60 shadow-lg max-w-[200px] font-mono z-20"
+                                  className="hidden md:block absolute -right-16 top-10 p-6 rounded-2xl bg-white/40 border border-white/60 shadow-lg max-w-[200px] font-mono z-20"
                                 >
                                   <div className="text-[9px] text-[#003B46] font-bold mb-1">
-                                    ● STREAM INTERCEPT
+                                    ● A PLACE
                                   </div>
                                   <div className="text-[11px] text-[#1a1a1a] font-bold tracking-tight">
-                                    NODE_ORBIT_LOADED
+                                    THAT HELPS YOU GROW
                                   </div>
                                   <div className="w-full h-[1px] bg-neutral-300 my-2" />
                                   <p className="text-[8px] text-[#6a6a6a] leading-normal">
-                                    System initialized. Floating particle
-                                    vectors mapping coordinates into layout
-                                    alignment indexes.
+                                    We give you the right strategies, skills,
+                                    and support you need to achieve well-gounded
+                                    growth and excellence.
                                   </p>
                                 </motion.div>
                               )}
@@ -1645,20 +2054,20 @@ export default function OptimindLanding() {
                       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                       className="absolute inset-0 w-full flex flex-col justify-between h-full pt-4"
                     >
-                      <div className="flex items-end justify-between mb-8">
+                      <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 lg:mb-8 gap-3 md:gap-4">
                         <div>
                           <span className="text-[11px] font-mono tracking-widest text-[#8a8a8a] block mb-2">
                             02 / 05
                           </span>
-                          <h2 className="text-3xl font-bold tracking-tight text-[#1a1a1a]">
+                          <h2 className="text-2xl md:text-2xl lg:text-3xl font-bold tracking-tight text-[#1a1a1a]">
                             WHAT WE OFFER
                           </h2>
                         </div>
-                        <p className="text-xs text-[#5a5a5a] max-w-[320px] text-right leading-relaxed mr-12">
+                        <p className="text-xs text-[#5a5a5a] max-w-full md:max-w-[320px] md:text-right leading-relaxed md:mr-12">
                           We help you grow your career, team, and business with
                           proven consulting services.
                         </p>
-                        <div className="flex gap-1.5 pb-2">
+                        <div className="flex gap-1.5 md:pb-0 lg:pb-2">
                           {[0, 1, 2, 3, 4].map((i) => (
                             <div
                               key={i}
@@ -1672,8 +2081,8 @@ export default function OptimindLanding() {
                         </div>
                       </div>
 
-                      {/* Card Row — 3 per view, slides horizontally */}
-                      <div className="relative w-full flex-grow overflow-hidden min-h-[520px]">
+                      {/* Card Row — 1 per view on mobile, 3 per view on desktop, slides horizontally */}
+                      <div className="relative w-full flex-grow overflow-hidden min-h-[360px] md:min-h-[400px] lg:min-h-[520px]">
                         <motion.div
                           animate={{
                             x: subStep === 0 ? "0%" : `-${subStep * 20}%`,
@@ -1682,8 +2091,7 @@ export default function OptimindLanding() {
                             duration: 0.5,
                             ease: [0.16, 1, 0.3, 1],
                           }}
-                          className="flex h-full"
-                          style={{ width: `${(5 / 3) * 100}%` }}
+                          className="flex h-full w-[500%] md:w-[250%] lg:w-[166.666%]"
                         >
                           {OFFERING_CARDS.slice(0, 5).map((card, i) => (
                             <motion.div
@@ -1713,16 +2121,33 @@ export default function OptimindLanding() {
                 </AnimatePresence>
               </main>
 
-              {/* 3. Sticky Bottom Controls */}
-              <footer className="flex items-center justify-between z-20 pt-6 border-t border-neutral-300/40 max-w-[1440px] w-full mx-auto">
-                <div className="w-32">
-                  {step === 1 && (
-                    <p className="text-[10px] leading-relaxed text-[#7a7a7a] max-w-[200px]">
-                      Creating sustainable pathways for your success.
-                    </p>
-                  )}
-                </div>
-              </footer>
+              {/* 3. Sticky Bottom Footer */}
+              {step === 7 && (
+                <footer className="flex flex-col md:flex-row items-center justify-between gap-3 md:gap-2 lg:gap-0 z-20 pt-4 border-t border-neutral-300/40 max-w-[1440px] w-full mx-auto">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 relative">
+                      <Image
+                        src="/logo.png"
+                        alt="Leadpath"
+                        fill
+                        className="object-contain"
+                        sizes="24px"
+                      />
+                    </div>
+                    <span className="text-[10px] font-bold tracking-[0.2em] text-[#5a5a5a]">
+                      LEADPATH
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-6 text-[9px] tracking-widest text-[#7a7a7a]">
+                    <span>hello@leadpathgroup.com</span>
+                    <span>+234 800 LEADPATH</span>
+                    <span>Lagos, Nigeria</span>
+                  </div>
+                  <span className="text-[8px] text-[#9a9a9a]">
+                    &copy; 2026 Leadpath Group
+                  </span>
+                </footer>
+              )}
             </div>
           </motion.div>
         )}
@@ -1749,9 +2174,9 @@ function ServiceCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -6 }}
-      className="flex flex-col justify-between rounded-[24px] bg-[#ededed] p-10 border border-white/60 shadow-[4px_4px_25px_rgba(0,0,0,0.015)]"
+      className="flex flex-col justify-between rounded-[24px] bg-[#ededed] p-4 md:p-6 lg:p-10 border border-white/60 shadow-[4px_4px_25px_rgba(0,0,0,0.015)]"
     >
-      <div className="h-40 w-full flex items-center justify-center relative mb-6">
+      <div className="h-24 md:h-28 lg:h-40 w-full flex items-center justify-center relative mb-6">
         <div className="absolute w-24 h-24 bg-gradient-to-b from-white/40 to-transparent blur-md rounded-full" />
         <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-white to-neutral-300 shadow-[inset_-2px_-2px_6px_rgba(0,0,0,0.1),4px_4px_12px_rgba(0,0,0,0.08)] flex items-center justify-center border border-white">
           <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">

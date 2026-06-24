@@ -989,7 +989,7 @@ export default function OptimindLanding() {
                             x: 0,
                           }}
                           exit={{ opacity: 0, x: -50 }}
-                          className="absolute -right-16 top-10 p-6 rounded-2xl bg-white/40 border border-white/60 shadow-lg max-w-[200px] font-mono z-20"
+                          className="hidden md:block absolute -right-16 top-10 p-6 rounded-2xl bg-white/40 border border-white/60 shadow-lg max-w-[200px] font-mono z-20"
                         >
                           <div className="text-[9px] text-[#003B46] font-bold mb-1">
                             ● STREAM INTERCEPT
