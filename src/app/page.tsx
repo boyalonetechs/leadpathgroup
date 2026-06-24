@@ -137,7 +137,8 @@ function IntroAnimation({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
     if (phase !== "typing") return;
     if (charsVisible < text.length) {
-      const t = setTimeout(() => setCharsVisible((p) => p + 1), 80);
+      const delay = charsVisible === 0 ? 600 : 80;
+      const t = setTimeout(() => setCharsVisible((p) => p + 1), delay);
       return () => clearTimeout(t);
     } else {
       const t = setTimeout(() => setPhase("grid"), 600);
