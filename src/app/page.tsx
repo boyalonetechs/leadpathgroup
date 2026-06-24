@@ -3,7 +3,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Star, Lightbulb, Headset, ChevronRight } from "lucide-react";
+import { Menu, X, Headset } from "lucide-react";
 import Image from "next/image";
 import { TEAM_MEMBERS } from "@/data/team";
 
@@ -127,6 +127,84 @@ const CORE_VALUES = [
     tag: "QUALITY",
   },
 ];
+
+// ─── Intro Animation Component ───────────────────────────────────
+function IntroAnimation({ onComplete }: { onComplete: () => void }) {
+  const text = "leadpathgroup";
+  const [phase, setPhase] = useState<"typing" | "grid">("typing");
+  const [charsVisible, setCharsVisible] = useState(0);
+
+  useEffect(() => {
+    if (phase !== "typing") return;
+    if (charsVisible < text.length) {
+      const t = setTimeout(() => setCharsVisible((p) => p + 1), 80);
+      return () => clearTimeout(t);
+    } else {
+      const t = setTimeout(() => setPhase("grid"), 600);
+      return () => clearTimeout(t);
+    }
+  }, [phase, charsVisible]);
+
+  useEffect(() => {
+    if (phase !== "grid") return;
+    const t = setTimeout(onComplete, 2800);
+    return () => clearTimeout(t);
+  }, [phase, onComplete]);
+
+  return (
+    <div className="fixed inset-0 z-50">
+      {phase === "typing" ? (
+        <div className="flex items-center justify-center h-full bg-white">
+          <div className="flex items-center gap-6">
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="w-16 h-16 md:w-24 md:h-24 relative flex-shrink-0"
+            >
+              <Image
+                src="/logo.png"
+                alt="Leadpath"
+                fill
+                className="object-contain"
+                sizes="96px"
+              />
+            </motion.div>
+            <span className="text-[clamp(2rem,5vw,4rem)] font-black text-[#0D5863] tracking-tight font-unbounded uppercase">
+              {text.split("").map((char, i) => (
+                <motion.span
+                  key={i}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: i < charsVisible ? 1 : 0 }}
+                  transition={{ duration: 0.08 }}
+                  className="inline-block"
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </span>
+          </div>
+        </div>
+      ) : (
+        <div className="flex h-full w-full">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <motion.div
+              key={i}
+              initial={{ y: 0 }}
+              animate={{ y: "-100%" }}
+              transition={{
+                duration: 1.8,
+                delay: i * 0.05,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="w-1/6 h-full bg-white border-r border-gray-100"
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 // ─── MetaLeafPage Hero Component ───────────────────────────────────
 function MetaLeafPage({
@@ -427,6 +505,7 @@ export default function OptimindLanding() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isTransitioning = useRef(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [introComplete, setIntroComplete] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -2201,6 +2280,9 @@ export default function OptimindLanding() {
           </motion.div>
         )}
       </AnimatePresence>
+      {!introComplete && (
+        <IntroAnimation onComplete={() => setIntroComplete(true)} />
+      )}
     </div>
   );
 }
