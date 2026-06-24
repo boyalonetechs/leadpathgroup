@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Headset } from "lucide-react";
 import Image from "next/image";
 import { TEAM_MEMBERS } from "@/data/team";
+import { WORK_PLATFORMS } from "@/data/work";
 
 const NAV_ITEMS = ["HOME", "SERVICES", "WORK", "TEAM", "CONTACT"];
 
@@ -69,44 +70,6 @@ const OFFERING_CARDS = [
     title: "Aba Productivity Program",
     desc: "We help businesses grow through content creation, social media marketing, and paid ads that drive real sales.",
     iconType: "A",
-  },
-];
-
-const PLATFORM_OFFERINGS = [
-  {
-    title: "Dplearn",
-    desc: "Our learning platform for structured digital and tech training. Master in-demand skills at your own pace.",
-    icon: "D",
-  },
-  {
-    title: "Co Working Space",
-    desc: "A focused environment for creators, founders, and professionals to build, collaborate, and grow together.",
-    icon: "CW",
-  },
-  {
-    title: "Dreamjob9ja",
-    desc: "Your gateway to real job opportunities, career training, and employability — all in one place.",
-    icon: "DJ",
-  },
-  {
-    title: "Dreamjob Made Easy",
-    desc: "An audio guide that shows you how to land your dream job with practical, proven strategies from industry experts.",
-    icon: "H",
-  },
-  {
-    title: "Hackathon & VC Investments",
-    desc: "We host innovation challenges that fund and support the next generation of builders and founders.",
-    icon: "$",
-  },
-  {
-    title: "In-Person Training",
-    desc: "Learn in-demand digital skills through physical and online programs built for real-world application.",
-    icon: "P",
-  },
-  {
-    title: "Aba Productivity Program",
-    desc: "We help businesses grow through content creation, social media marketing, and paid ads that drive real sales.",
-    icon: "A",
   },
 ];
 
@@ -335,7 +298,10 @@ function MetaLeafPage({
             playsInline
             className="absolute inset-0 w-full h-full object-cover object-center"
           >
-            <source src="/hero_video.mp4" type="video/mp4" />
+            <source
+              src="https://ik.imagekit.io/spitndu0j/leadpath/hero_video.mp4"
+              type="video/mp4"
+            />
           </video>
           {/* <div className="absolute inset-0 hero-gradient" /> */}
         </div>
@@ -950,9 +916,9 @@ export default function OptimindLanding() {
               : "HOME";
   const currentMember = TEAM_MEMBERS[teamIndex];
   const PLATFORM_GROUPS = [
-    PLATFORM_OFFERINGS.slice(0, 3),
-    PLATFORM_OFFERINGS.slice(3, 6),
-    PLATFORM_OFFERINGS.slice(6, 7),
+    WORK_PLATFORMS.slice(0, 3),
+    WORK_PLATFORMS.slice(3, 6),
+    WORK_PLATFORMS.slice(6, 7),
   ];
   const currentPlatformGroup = PLATFORM_GROUPS[subStep] || [];
 
