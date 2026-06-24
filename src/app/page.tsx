@@ -365,11 +365,11 @@ function MetaLeafPage({
 
           {/* Desktop Bottom-Left Box */}
           <div className="hidden lg:block absolute left-6 bottom-16 z-20">
-            <div className="glass-card rounded-2xl p-4 max-w-[220px]">
-              <span className="text-[10px] text-gray-800 font-bold tracking-wider font-inter">
+            <div className="glass-card rounded-2xl p-4 max-w-[260px]">
+              <span className="text-[14px] text-gray-800 font-bold tracking-wider font-inter">
                 LEADPATH GROUP
               </span>
-              <p className="text-[9px] text-gray-600 mt-1.5 leading-relaxed font-inter">
+              <p className="text-[11px] text-gray-600 mt-1.5 leading-relaxed font-inter">
                 Your trusted partner in career development and business
                 transformation.
               </p>
