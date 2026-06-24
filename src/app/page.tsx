@@ -141,18 +141,14 @@ function MetaLeafPage({
   setTeamIndex: (s: number) => void;
 }) {
   return (
-    <main className="relative min-h-screen w-full overflow-hidden bg-[#b8c9d4]">
+    <main className="relative min-h-screen w-full overflow-hidden bg-[#C6D8F3]">
       <style>{`
         .font-inter {
           font-family: "Inter", sans-serif;
         }
 
         .liquid-glass-nav {
-          background: linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.28) 0%,
-            rgba(255, 255, 255, 0.08) 100%
-          );
+
           backdrop-filter: blur(20px) saturate(140%);
           -webkit-backdrop-filter: blur(20px) saturate(140%);
           border: 1px solid rgba(255, 255, 255, 0.38);
@@ -180,24 +176,10 @@ function MetaLeafPage({
           text-shadow: 0 2px 40px rgba(0, 0, 0, 0.1);
         }
 
-        .hero-gradient {
-          background: linear-gradient(to bottom, transparent 0%, rgba(165, 184, 197, 0.4) 100%);
-        }
+
       `}</style>
 
       <section className="relative w-full h-[100vh] min-h-[560px] px-4">
-        <div className="absolute translate-y-20 inset-0 z-0 ">
-          <Image
-            src="/leadpath.png"
-            alt="VR Headset Hero"
-            fill
-            className="object-cover object-center"
-            priority
-            quality={100}
-          />
-          <div className="absolute inset-0 hero-gradient" />
-        </div>
-
         <div className="relative z-20 w-full max-w-7xl mx-auto px-4 pt-6">
           <div className="flex items-center justify-between">
             <div className="liquid-glass-nav flex items-center gap-2 px-5 py-2 rounded-4xl">
@@ -267,6 +249,17 @@ function MetaLeafPage({
             </button>
           </div>
         </div>
+        <div className="absolute translate-y-20 inset-0 z-0">
+          <video
+            autoPlay
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          >
+            <source src="/hero_video.mp4" type="video/mp4" />
+          </video>
+          {/* <div className="absolute inset-0 hero-gradient" /> */}
+        </div>
 
         <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 -mt-16">
           <div className="relative w-full max-w-6xl mx-auto">
@@ -323,11 +316,11 @@ function MetaLeafPage({
               <div className="relative p-5">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.6)]" />
-                  <span className="text-[8px] font-mono tracking-[0.25em] text-gray-600 font-semibold uppercase">
+                  <span className="text-[8px] font-mono tracking-[0.25em] text-gray-100 font-semibold uppercase">
                     Welcome to
                   </span>
                 </div>
-                <p className="text-[13px] text-gray-900 font-bold font-inter leading-snug">
+                <p className="text-[13px] text-gray-100 font-bold font-inter leading-snug">
                   Empowering careers &amp; businesses with strategy, skills, and
                   sustainable growth.
                 </p>
@@ -343,10 +336,10 @@ function MetaLeafPage({
                     ))}
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-extrabold text-gray-900 tracking-tight font-inter leading-none">
+                    <span className="text-[10px] font-extrabold text-gray-50 tracking-tight font-inter leading-none">
                       750+
                     </span>
-                    <span className="text-[7px] text-gray-500 font-medium font-inter tracking-wide uppercase">
+                    <span className="text-[7px] text-gray-100 font-medium font-inter tracking-wide uppercase">
                       Success Stories
                     </span>
                   </div>
@@ -418,78 +411,6 @@ function MetaLeafPage({
         </div>
 
         <div className="absolute bottom-[230px] left-1/2 z-40 -translate-x-1/2 transform"></div>
-
-        <div className="relative hiddenn z-30 grid h-[260px] w-full grid-cols-12 gap-0 bg-transparent px-2 pb-2">
-          <div
-            className="col-span-4 bg-white/95 px-8 pt-10 pb-6 shadow-inner flex flex-col justify-between"
-            style={{ clipPath: "polygon(0 0, 88% 0, 100% 100%, 0 100%)" }}
-          >
-            <div className="flex gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-transparent">
-                <span className="text-xs">🕶️</span>
-              </div>
-              <div className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-transparent">
-                <span className="text-xs">💡</span>
-              </div>
-            </div>
-            <div>
-              <p className="max-w-[240px] text-[15px] font-semibold tracking-tight text-neutral-900">
-                Empowering Businesses With Next-Generation VR Technology.
-              </p>
-              <a
-                href="#"
-                className="mt-4 inline-block text-xs font-bold underline text-neutral-900"
-              >
-                Learn More
-              </a>
-            </div>
-          </div>
-
-          <div
-            className="col-span-4 bg-white/80 px-10 pt-10 pb-6 text-center backdrop-blur-md flex flex-col justify-between items-center"
-            style={{ clipPath: "polygon(8% 0, 92% 0, 100% 100%, 0 100%)" }}
-          >
-            <div className="max-w-[280px]">
-              <h3 className="text-xl font-medium tracking-tight text-neutral-900">
-                Discover Advanced VR Innovation
-              </h3>
-              <p className="mt-3 text-[10px] leading-relaxed text-neutral-500">
-                Step Into Immersive Virtual Worlds And Experience
-                Next-Generation Innovation Through Cutting-Edge VR
-              </p>
-            </div>
-            <div className="h-1 w-12 bg-neutral-300 rounded-full" />
-          </div>
-
-          <div
-            className="col-span-4 bg-white/95 px-10 pt-10 pb-6 flex flex-col justify-between"
-            style={{ clipPath: "polygon(12% 0, 100% 0, 100% 100%, 0 100%)" }}
-          >
-            <div className="flex items-center gap-1">
-              <span className="text-yellow-400 text-sm">★</span>
-              <span className="text-lg font-bold text-neutral-900">4.9</span>
-            </div>
-            <div>
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-2 overflow-hidden">
-                  <div className="inline-block h-7 w-7 rounded-full bg-neutral-300 ring-2 ring-white" />
-                  <div className="inline-block h-7 w-7 rounded-full bg-neutral-400 ring-2 ring-white" />
-                  <div className="inline-block h-7 w-7 rounded-full bg-neutral-500 ring-2 ring-white" />
-                </div>
-                <div className="text-lg font-extrabold tracking-tight text-neutral-900">
-                  750+{" "}
-                  <span className="text-[10px] font-normal text-neutral-400 tracking-normal ml-0.5">
-                    Reviews
-                  </span>
-                </div>
-              </div>
-              <p className="mt-2 max-w-[220px] text-[10px] leading-relaxed text-neutral-500">
-                The perfect VR team to build immersive worlds you can truly
-                experience.
-              </p>
-            </div>
-          </div>
-        </div>
       </section>
     </main>
   );
@@ -1301,17 +1222,56 @@ export default function OptimindLanding() {
                         <div className="min-h-[60px] lg:min-h-[80px] mt-3 lg:mt-4">
                           <AnimatePresence mode="wait">
                             {step === 1 ? (
-                              <motion.p
-                                key="desc-0"
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                exit={{ opacity: 0 }}
-                                className="text-xs text-[#5a5a5a] max-w-full md:max-w-[380px] leading-relaxed"
-                              >
-                                We have grown to become one of Africa's leading
-                                consulting companies with specialization in
-                                Career and Business Education and Development.
-                              </motion.p>
+                              <>
+                                <motion.p
+                                  key="desc-0"
+                                  initial={{ opacity: 0 }}
+                                  animate={{ opacity: 1 }}
+                                  exit={{ opacity: 0 }}
+                                  className="text-xs text-[#5a5a5a] max-w-full md:max-w-[380px] leading-relaxed"
+                                >
+                                  We have grown to become one of Africa's
+                                  leading consulting companies with
+                                  specialization in Career and Business
+                                  Education and Development.
+                                </motion.p>
+                                <motion.div
+                                  initial={{ opacity: 0, y: 20 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  transition={{ delay: 0.3, duration: 0.6 }}
+                                  className="flex items-center gap-6 mt-5"
+                                >
+                                  {[
+                                    { value: "500+", label: "Clients" },
+                                    { value: "10+", label: "Years" },
+                                    { value: "50+", label: "Programs" },
+                                  ].map((stat) => (
+                                    <div
+                                      key={stat.label}
+                                      className="flex flex-col"
+                                    >
+                                      <span className="text-[18px] md:text-[22px] font-black text-[#003B46] tracking-tight leading-none font-inter">
+                                        {stat.value}
+                                      </span>
+                                      <span className="text-[8px] text-[#7a7a7a] font-medium font-inter tracking-wide mt-0.5">
+                                        {stat.label}
+                                      </span>
+                                    </div>
+                                  ))}
+                                  <div className="w-[1px] h-8 bg-neutral-300" />
+                                  <div className="flex -space-x-1.5">
+                                    {["#003B46", "#D4A853", "#1a1a1a"].map(
+                                      (c, i) => (
+                                        <div
+                                          key={i}
+                                          className="w-5 h-5 rounded-full border-2 border-white shadow-sm"
+                                          style={{ background: c }}
+                                        />
+                                      ),
+                                    )}
+                                  </div>
+                                </motion.div>
+                              </>
                             ) : step === 2 ? (
                               <motion.p
                                 key={`desc-1-${subStep}`}
@@ -1916,6 +1876,95 @@ export default function OptimindLanding() {
                           >
                             {/* Ambient Core Glow */}
                             <div className="absolute inset-0 bg-gradient-to-tr from-[#003B46]/20 via-transparent to-transparent blur-[90px] rounded-full" />
+
+                            {/* Step 1 Floating Accents */}
+                            <AnimatePresence>
+                              {step === 1 && (
+                                <>
+                                  <motion.div
+                                    initial={{
+                                      opacity: 0,
+                                      scale: 0,
+                                      x: -60,
+                                      y: -80,
+                                    }}
+                                    animate={{
+                                      opacity: 1,
+                                      scale: 1,
+                                      x: -60,
+                                      y: -80,
+                                    }}
+                                    exit={{ opacity: 0, scale: 0 }}
+                                    transition={{
+                                      delay: 0.4,
+                                      type: "spring",
+                                      stiffness: 80,
+                                      damping: 14,
+                                    }}
+                                    className="absolute w-24 h-24 rounded-2xl bg-white/80 backdrop-blur-md border border-white/90 shadow-lg flex flex-col items-center justify-center p-2"
+                                  >
+                                    <span className="text-[18px] font-black text-[#003B46] leading-none">
+                                      500+
+                                    </span>
+                                    <span className="text-[6px] text-[#7a7a7a] font-mono tracking-wider mt-0.5">
+                                      CLIENTS
+                                    </span>
+                                  </motion.div>
+                                  <motion.div
+                                    initial={{
+                                      opacity: 0,
+                                      scale: 0,
+                                      x: 70,
+                                      y: -40,
+                                    }}
+                                    animate={{
+                                      opacity: 1,
+                                      scale: 1,
+                                      x: 70,
+                                      y: -40,
+                                    }}
+                                    exit={{ opacity: 0, scale: 0 }}
+                                    transition={{
+                                      delay: 0.6,
+                                      type: "spring",
+                                      stiffness: 80,
+                                      damping: 14,
+                                    }}
+                                    className="absolute w-20 h-20 rounded-full bg-gradient-to-br from-amber-300/80 to-amber-500/80 backdrop-blur-md border border-white/60 shadow-lg flex flex-col items-center justify-center"
+                                  >
+                                    <span className="text-[7px] font-black text-white tracking-tight leading-tight text-center px-1 font-inter">
+                                      10+ YEARS
+                                    </span>
+                                  </motion.div>
+                                  <motion.div
+                                    initial={{
+                                      opacity: 0,
+                                      scale: 0,
+                                      x: -30,
+                                      y: 90,
+                                    }}
+                                    animate={{
+                                      opacity: 1,
+                                      scale: 1,
+                                      x: -30,
+                                      y: 90,
+                                    }}
+                                    exit={{ opacity: 0, scale: 0 }}
+                                    transition={{
+                                      delay: 0.8,
+                                      type: "spring",
+                                      stiffness: 80,
+                                      damping: 14,
+                                    }}
+                                    className="absolute w-16 h-16 rounded-xl bg-white/80 backdrop-blur-md border border-white/90 shadow-lg flex items-center justify-center"
+                                  >
+                                    <span className="text-[8px] font-black text-[#1a1a1a] text-center leading-tight font-inter">
+                                      #1 IN <br /> AFRICA
+                                    </span>
+                                  </motion.div>
+                                </>
+                              )}
+                            </AnimatePresence>
 
                             {/* Primary Particle Mesh Ring Base (Core A) */}
                             <motion.div
