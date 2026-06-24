@@ -298,10 +298,7 @@ function MetaLeafPage({
             playsInline
             className="absolute inset-0 w-full h-full object-cover object-center"
           >
-            <source
-              src="https://ik.imagekit.io/spitndu0j/leadpath/hero_video.mp4"
-              type="video/mp4"
-            />
+            <source src="/hero_video.mp4" type="video/mp4" />
           </video>
           {/* <div className="absolute inset-0 hero-gradient" /> */}
         </div>
